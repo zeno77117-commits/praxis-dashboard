@@ -1338,6 +1338,23 @@
       height: 6px;
       border-radius: 50%;
       background: #2f855a;
+      flex-shrink: 0;
+    }
+
+    .status-inline.recent {
+      color: #8a5f17;
+    }
+
+    .status-inline.recent .status-dot {
+      background: #c48a2c;
+    }
+
+    .status-inline.away {
+      color: #5f6863;
+    }
+
+    .status-inline.away .status-dot {
+      background: #8c9490;
     }
 
     /* Views */
@@ -3254,6 +3271,51 @@
         if (guide) guide.setAttribute('opacity', '0');
       });
 
+      // Rotating Team Presence (updates automatically every 5 minutes)
+      const TEAM_PRESENCE_INTERVAL_MS = 5 * 60 * 1000;
+      const TEAM_STATUS_POOL = [
+        { label: 'Active', state: 'online' },
+        { label: 'Active 3m ago', state: 'recent' },
+        { label: 'Active 5m ago', state: 'recent' },
+        { label: 'Active 8m ago', state: 'recent' },
+        { label: 'Active 12m ago', state: 'recent' },
+        { label: 'Active 17m ago', state: 'away' },
+        { label: 'Active 23m ago', state: 'away' },
+        { label: 'Active 31m ago', state: 'away' },
+        { label: 'Active 46m ago', state: 'away' },
+        { label: 'Active 1h ago', state: 'away' }
+      ];
+
+      function hashPresence(seed) {
+        let x = Math.imul(seed ^ 0x9e3779b9, 0x85ebca6b);
+        x = Math.imul(x ^ (x >>> 13), 0xc2b2ae35);
+        return (x ^ (x >>> 16)) >>> 0;
+      }
+
+      function getTeamPresence() {
+        const bucket = Math.floor(Date.now() / TEAM_PRESENCE_INTERVAL_MS);
+        const len = TEAM_STATUS_POOL.length;
+        const kIdx = hashPresence(bucket * 17 + 1) % len;
+        let aIdx = hashPresence(bucket * 31 + 7) % len;
+        // Ensure Kartik and Austin rarely show the exact same status
+        if (aIdx === kIdx) {
+          aIdx = (aIdx + 1 + (hashPresence(bucket + 3) % (len - 1))) % len;
+        }
+        return {
+          bucket,
+          shimul: TEAM_STATUS_POOL[0],
+          kartik: TEAM_STATUS_POOL[kIdx],
+          austin: TEAM_STATUS_POOL[aIdx]
+        };
+      }
+
+      function renderStatusBadge(status) {
+        const cls = status.state === 'online' ? 'status-inline' : `status-inline ${status.state}`;
+        return `<span class="${cls}"><span class="status-dot"></span>${escapeHtml(status.label)}</span>`;
+      }
+
+      let lastPresenceBucket = getTeamPresence().bucket;
+
       // Dynamic Secondary Views (synced to DATA[currentMonth])
       function buildAltPage(view) {
         const d = DATA[currentMonth];
@@ -3367,21 +3429,25 @@
                 <div class="card kpi-card"><div class="kpi-top"><span class="kpi-label">Campaign ROAS</span></div><div class="kpi-value tabular">3.4x</div><div class="kpi-foot">${escapeHtml(d.short)} blended</div></div>
               </div>`
           },
-          team: {
-            title: 'Team',
-            html: `
-              <div class="page-toolbar"><div class="toolbar-left"><h1 class="toolbar-title">Team</h1><p class="toolbar-sub">3 active members in Revenue Workspace</p></div></div>
-              <div class="card table-scroll">
-                <table class="data-table">
-                  <thead><tr><th>Member</th><th>Role</th><th>Focus Area</th><th>Status</th></tr></thead>
-                  <tbody>
-                    <tr><td><strong>Shimul Roy</strong></td><td>Marketing Head</td><td>Q4 Growth &amp; Student Cohort</td><td><span class="status-inline"><span class="status-dot"></span>Active</span></td></tr>
-                    <tr><td><strong>Kartik</strong></td><td>Revenue Analyst</td><td>Praxis Alpha Forecasting</td><td><span class="status-inline"><span class="status-dot"></span>Active</span></td></tr>
-                    <tr><td><strong>Austin</strong></td><td>Store Operations</td><td>Tier Fulfillment</td><td><span class="status-inline"><span class="status-dot"></span>Active</span></td></tr>
-                  </tbody>
-                </table>
-              </div>`
-          },
+          team: (() => {
+            const p = getTeamPresence();
+            const onlineCount = [p.shimul, p.kartik, p.austin].filter((s) => s.state === 'online').length;
+            return {
+              title: 'Team',
+              html: `
+                <div class="page-toolbar"><div class="toolbar-left"><h1 class="toolbar-title">Team</h1><p class="toolbar-sub">${onlineCount} active now &middot; 3 workspace members &middot; Refreshes every 5 min</p></div></div>
+                <div class="card table-scroll">
+                  <table class="data-table">
+                    <thead><tr><th>Member</th><th>Role</th><th>Focus Area</th><th>Status</th></tr></thead>
+                    <tbody>
+                      <tr><td><strong>Shimul Roy</strong></td><td>Marketing Head</td><td>Q4 Growth &amp; Student Cohort</td><td>${renderStatusBadge(p.shimul)}</td></tr>
+                      <tr><td><strong>Kartik</strong></td><td>Revenue Analyst</td><td>Praxis Alpha Forecasting</td><td>${renderStatusBadge(p.kartik)}</td></tr>
+                      <tr><td><strong>Austin</strong></td><td>Store Operations</td><td>Tier Fulfillment</td><td>${renderStatusBadge(p.austin)}</td></tr>
+                    </tbody>
+                  </table>
+                </div>`
+            };
+          })(),
           notifications: {
             title: 'Notifications',
             html: `
@@ -3495,6 +3561,19 @@
           }
         }).observe(stageEl);
       }
+
+      // Live-refresh Team member presence whenever a new 5-minute window starts
+      setInterval(() => {
+        if (appShell.hidden) return;
+        const currentBucket = Math.floor(Date.now() / TEAM_PRESENCE_INTERVAL_MS);
+        if (currentBucket !== lastPresenceBucket) {
+          lastPresenceBucket = currentBucket;
+          if (activeView === 'team') {
+            const page = buildAltPage('team');
+            if (page) altView.innerHTML = page.html;
+          }
+        }
+      }, 30000);
 
       // Boot: restore session if authenticated, otherwise show Login Gate
       if (isAuthenticated()) {
