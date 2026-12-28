@@ -648,6 +648,7 @@
       border: 1px solid var(--border-hairline);
       border-radius: var(--radius-card);
       box-shadow: var(--shadow-xs);
+      min-width: 0;
     }
 
     /* 4-Column KPI Strip */
@@ -1466,16 +1467,353 @@
       transform: translateY(0);
     }
 
+    /* Hidden helper */
+    [hidden] {
+      display: none !important;
+    }
+
+    /* Clip horizontal overflow without breaking sticky headers */
+    body, .workspace {
+      overflow-x: clip;
+    }
+
+    /* Login / Access Gate */
+    .login-screen {
+      min-height: 100vh;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      background:
+        radial-gradient(circle at 18% 15%, rgba(142, 161, 98, 0.14), transparent 42%),
+        radial-gradient(circle at 84% 85%, rgba(27, 62, 51, 0.35), transparent 48%),
+        #111513;
+      position: relative;
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 410px;
+      background: #171c19;
+      border: 1px solid #262e29;
+      border-radius: 16px;
+      padding: 32px 28px 26px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45), 0 2px 10px rgba(0, 0, 0, 0.25);
+      color: #f3f5f3;
+    }
+
+    .login-card.shake {
+      animation: authShake 0.38s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+    }
+
+    @keyframes authShake {
+      10%, 90% { transform: translateX(-2px); }
+      20%, 80% { transform: translateX(4px); }
+      30%, 50%, 70% { transform: translateX(-6px); }
+      40%, 60% { transform: translateX(6px); }
+    }
+
+    .login-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .login-brand svg {
+      width: 34px;
+      height: 37px;
+      flex-shrink: 0;
+    }
+
+    .login-brand-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .login-brand-name {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      color: #f5f7f5;
+      line-height: 1.1;
+    }
+
+    .login-brand-sub {
+      font-size: 11.5px;
+      color: #84908a;
+      margin-top: 3px;
+    }
+
+    .login-title {
+      font-size: 20px;
+      font-weight: 650;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+      margin-bottom: 4px;
+    }
+
+    .login-desc {
+      font-size: 13px;
+      color: #8e9892;
+      margin-bottom: 22px;
+      line-height: 1.45;
+    }
+
+    .login-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 15px;
+    }
+
+    .login-label {
+      font-size: 12px;
+      font-weight: 500;
+      color: #cfd6d2;
+    }
+
+    .login-input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .login-input {
+      width: 100%;
+      height: 42px;
+      padding: 0 13px;
+      border-radius: 9px;
+      border: 1px solid #2e3732;
+      background: #111513;
+      color: #f4f6f4;
+      font-size: 13.5px;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .login-input.has-toggle {
+      padding-right: 44px;
+    }
+
+    .login-input::placeholder {
+      color: #5e6862;
+    }
+
+    .login-input:focus {
+      border-color: var(--olive-400);
+      box-shadow: 0 0 0 3px rgba(142, 161, 98, 0.18);
+    }
+
+    .pw-toggle {
+      position: absolute;
+      right: 4px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 34px;
+      height: 34px;
+      border-radius: 7px;
+      border: none;
+      background: transparent;
+      color: #8c9690;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: color 0.15s ease, background 0.15s ease;
+    }
+
+    .pw-toggle:hover {
+      color: #e9eeeb;
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .pw-toggle svg {
+      width: 17px;
+      height: 17px;
+    }
+
+    .login-options {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 4px 0 18px;
+      gap: 10px;
+    }
+
+    .remember-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      color: #b7c0bb;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .remember-label input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      accent-color: #7d9152;
+      cursor: pointer;
+    }
+
+    .login-error {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 11px;
+      border-radius: 8px;
+      background: rgba(217, 83, 79, 0.13);
+      border: 1px solid rgba(217, 83, 79, 0.32);
+      color: #ffb4b1;
+      font-size: 12.5px;
+      line-height: 1.35;
+      margin-bottom: 14px;
+    }
+
+    .login-error.show {
+      display: flex;
+    }
+
+    .login-error svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    .login-submit {
+      width: 100%;
+      height: 43px;
+      border-radius: 9px;
+      border: 1px solid rgba(168, 187, 124, 0.25);
+      background: linear-gradient(100deg, #1e4639 0%, #4e6238 100%);
+      color: #ffffff;
+      font-size: 13.5px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      cursor: pointer;
+      transition: filter 0.15s ease, transform 0.1s ease;
+    }
+
+    .login-submit:hover {
+      filter: brightness(1.08);
+    }
+
+    .login-submit:active {
+      transform: translateY(1px);
+    }
+
+    .login-foot {
+      margin-top: 20px;
+      padding-top: 14px;
+      border-top: 1px solid #242b27;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      color: #6f7a74;
+      gap: 8px;
+    }
+
+    /* Mobile Search Trigger & Drawer Bar */
+    .mobile-search-btn {
+      display: none;
+    }
+
+    .mobile-search-bar {
+      display: none;
+      position: relative;
+      padding: 10px 16px;
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-hairline);
+      z-index: 24;
+    }
+
+    .mobile-search-bar.open {
+      display: block;
+    }
+
+    .mobile-search-inner {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .mobile-search-inner .search-icon-m {
+      position: absolute;
+      left: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 15px;
+      height: 15px;
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .mobile-search-input {
+      flex: 1;
+      height: 40px;
+      padding: 0 12px 0 34px;
+      border-radius: var(--radius-control);
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-canvas);
+      color: var(--text-primary);
+      font-size: 14px;
+      outline: none;
+    }
+
+    .mobile-search-input:focus {
+      background: var(--bg-surface);
+      border-color: var(--forest-700);
+      box-shadow: 0 0 0 3px rgba(27, 62, 51, 0.08);
+    }
+
+    .mobile-search-close {
+      height: 40px;
+      padding: 0 12px;
+      border-radius: var(--radius-control);
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .mobile-search-results {
+      margin-top: 6px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: 10px;
+      box-shadow: var(--shadow-sm);
+      padding: 4px;
+      display: none;
+    }
+
+    .mobile-search-results.open {
+      display: block;
+    }
+
+    /* Smooth horizontal table scrolling */
+    .table-scroll {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
     /* Responsive */
     @media (max-width: 1120px) {
       .kpi-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
       .grid-main {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
       }
       .grid-bottom {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
       }
     }
 
@@ -1485,6 +1823,7 @@
         top: 0;
         left: 0;
         bottom: 0;
+        width: min(264px, 82vw);
         transform: translateX(-100%);
       }
       .sidebar.open {
@@ -1493,11 +1832,29 @@
       .sidebar-backdrop.open {
         display: block;
       }
+      .nav-btn {
+        min-height: 42px;
+        font-size: 13.5px;
+      }
       .menu-toggle {
         display: inline-flex;
+        width: 40px;
+        height: 40px;
+      }
+      .mobile-search-btn {
+        display: inline-flex;
+      }
+      .icon-btn {
+        width: 40px;
+        height: 40px;
       }
       .topbar {
-        padding: 0 16px;
+        height: 58px;
+        padding: 0 14px;
+        gap: 10px;
+      }
+      .topbar-right {
+        gap: 8px;
       }
       .search-box {
         display: none;
@@ -1511,18 +1868,38 @@
       .profile-divider {
         display: none;
       }
+      .profile-btn {
+        padding: 2px;
+      }
+      .avatar {
+        width: 36px;
+        height: 36px;
+      }
       .content {
-        padding: 16px;
+        padding: 16px 14px 28px;
+      }
+      .control-btn {
+        min-height: 40px;
+      }
+      .popover-item,
+      .search-item {
+        min-height: 40px;
+      }
+      .data-table {
+        min-width: 500px;
       }
     }
 
     @media (max-width: 560px) {
-      .kpi-grid {
-        grid-template-columns: 1fr;
+      .login-card {
+        padding: 26px 20px 22px;
       }
-      .customer-top {
-        flex-direction: column;
-        align-items: flex-start;
+      .kpi-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+      }
+      .toolbar-title {
+        font-size: 18px;
       }
       .toolbar-controls {
         width: 100%;
@@ -1532,11 +1909,146 @@
         flex: 1;
         justify-content: center;
       }
+      .card-header {
+        padding: 14px 15px 11px;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+      .chart-body {
+        padding: 12px 14px 14px;
+      }
+      .chart-stage {
+        height: 210px;
+      }
+      .chart-tooltip {
+        min-width: 142px;
+        max-width: calc(100% - 16px);
+        font-size: 11.5px;
+        padding: 8px 10px;
+      }
+      .series-chip {
+        min-height: 36px;
+        padding: 5px 10px;
+      }
+      .seg-btn {
+        min-height: 34px;
+        padding: 5px 11px;
+      }
+      .breakdown-body,
+      .customer-body {
+        padding: 14px 15px 16px;
+      }
+      .customer-top {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 14px;
+      }
+      .forecast-callout {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+      }
+      .text-action {
+        min-height: 36px;
+        display: inline-flex;
+        align-items: center;
+      }
+      .popover-menu {
+        right: auto;
+        left: 0;
+        min-width: 100%;
+      }
+      .toast {
+        left: 14px;
+        right: 14px;
+        bottom: 14px;
+        text-align: center;
+      }
+    }
+
+    @media (max-width: 360px) {
+      .topbar {
+        padding: 0 10px;
+        gap: 6px;
+      }
+      .page-heading {
+        font-size: 14.5px;
+      }
+      .content {
+        padding: 12px 10px 24px;
+      }
+      .toolbar-controls {
+        flex-direction: column;
+      }
+      .toolbar-controls .dropdown-anchor,
+      .toolbar-controls .control-btn {
+        width: 100%;
+      }
     }
   </style>
 </head>
 <body>
-  <div class="app">
+  <!-- LOGIN / ACCESS GATE -->
+  <section class="login-screen" id="loginScreen" aria-label="Sign in to PRAXIS">
+    <div class="login-card" id="loginCard">
+      <div class="login-brand">
+        <svg viewBox="0 0 60 66" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M0 0 H44 L60 16 V36 H42 V15 H0 Z" fill="#8ea162" />
+          <path d="M0 36 H42 V50 H18 V66 L0 50 Z" fill="#6f8048" />
+        </svg>
+        <div class="login-brand-text">
+          <span class="login-brand-name">PRAXIS</span>
+          <span class="login-brand-sub">Revenue Workspace</span>
+        </div>
+      </div>
+
+      <h1 class="login-title">Sign in to dashboard</h1>
+      <p class="login-desc">Enter your User ID and password to access December 2026 revenue and customer analytics.</p>
+
+      <form id="loginForm" novalidate>
+        <div class="login-field">
+          <label class="login-label" for="loginUserId">User ID</label>
+          <div class="login-input-wrap">
+            <input id="loginUserId" class="login-input" type="text" inputmode="numeric" autocomplete="username" placeholder="Enter your User ID" required />
+          </div>
+        </div>
+
+        <div class="login-field">
+          <label class="login-label" for="loginPassword">Password</label>
+          <div class="login-input-wrap">
+            <input id="loginPassword" class="login-input has-toggle" type="password" autocomplete="current-password" placeholder="Enter password" required />
+            <button type="button" class="pw-toggle" id="pwToggleBtn" aria-label="Show password" aria-pressed="false">
+              <svg id="pwEyeOpen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg>
+              <svg id="pwEyeOff" hidden viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.94 10.94 0 0 1 12 19c-7 0-11-7-11-7a21.77 21.77 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 7 11 7a21.8 21.8 0 0 1-3.17 4.27"/><path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="login-options">
+          <label class="remember-label">
+            <input type="checkbox" id="rememberMe" checked />
+            <span>Remember me</span>
+          </label>
+          <span style="font-size:11.5px;color:#6f7a74;">Authorized access</span>
+        </div>
+
+        <div class="login-error" id="loginError" role="alert">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          <span id="loginErrorText">Invalid User ID or Password.</span>
+        </div>
+
+        <button type="submit" class="login-submit" id="loginSubmitBtn">Sign In</button>
+      </form>
+
+      <div class="login-foot">
+        <span>PRAXIS &middot; Internal Analytics</span>
+        <span>Protected Session</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN AUTHENTICATED APP (hidden until signed in) -->
+  <div class="app" id="appShell" hidden>
     <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
 
     <!-- Sidebar -->
@@ -1639,6 +2151,10 @@
             <div class="search-dropdown" id="searchDropdown"></div>
           </div>
 
+          <button class="icon-btn mobile-search-btn" id="mobileSearchBtn" aria-label="Search workspace" aria-expanded="false">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg>
+          </button>
+
           <button class="icon-btn" id="notifQuickBtn" aria-label="Notifications">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
             <span class="notif-dot"></span>
@@ -1657,6 +2173,16 @@
           </button>
         </div>
       </header>
+
+      <!-- Mobile Search Bar (shown on <=860px when toggled) -->
+      <div class="mobile-search-bar" id="mobileSearchBar" aria-label="Mobile search">
+        <div class="mobile-search-inner">
+          <svg class="search-icon-m" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg>
+          <input id="mobileSearchInput" class="mobile-search-input" type="text" placeholder="Search metrics, pages..." autocomplete="off" aria-label="Search workspace" />
+          <button type="button" class="mobile-search-close" id="mobileSearchClose">Cancel</button>
+        </div>
+        <div class="mobile-search-results" id="mobileSearchResults"></div>
+      </div>
 
       <!-- Content -->
       <main class="content">
@@ -1903,6 +2429,23 @@
 
   <script>
     (function () {
+      // =====================================================================
+      // AUTH CONFIGURATION — Change your login credentials here
+      // =====================================================================
+      const AUTH_CONFIG = {
+        userId: '997200',
+        password: '99720shimulr@praxis',
+        storageKey: 'praxis_auth_session_v1'
+      };
+
+      const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (ch) => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+      }[ch]));
+
       const DATA = {
         dec: {
           label: 'December 2026',
@@ -2091,6 +2634,27 @@
         return d;
       }
 
+      function computeYScale(values) {
+        const rawMax = Math.max(0, ...values);
+        if (rawMax <= 0) return { maxY: 10, ticks: [0, 5, 10] };
+        const steps = 4;
+        const roughStep = rawMax / steps;
+        const mag = Math.pow(10, Math.floor(Math.log10(roughStep)));
+        const norm = roughStep / mag;
+        let niceNorm = 1;
+        if (norm > 5) niceNorm = 10;
+        else if (norm > 2.5) niceNorm = 5;
+        else if (norm > 2) niceNorm = 2.5;
+        else if (norm > 1) niceNorm = 2;
+        const step = niceNorm * mag;
+        const maxY = Math.ceil(rawMax / step) * step;
+        const ticks = [];
+        for (let v = 0; v <= maxY + 0.0001; v += step) {
+          ticks.push(Math.round(v * 100) / 100);
+        }
+        return { maxY, ticks };
+      }
+
       function renderChart() {
         const d = DATA[currentMonth];
         const stage = document.getElementById('chartStage');
@@ -2101,19 +2665,28 @@
         document.getElementById('sumPro').textContent = sum(d.series.pro);
         document.getElementById('sumMedium').textContent = sum(d.series.medium);
 
-        const W = Math.max(320, Math.round(stage.clientWidth || 560));
-        const H = 224;
+        const activeVals = [];
+        SERIES.forEach((s) => {
+          if (visible[s.key]) activeVals.push(...d.series[s.key]);
+        });
+        const allVals = activeVals.length ? activeVals : [...d.series.starter, ...d.series.pro, ...d.series.medium];
+        const { maxY, ticks } = computeYScale(allVals);
+
+        const W = Math.max(260, Math.round(stage.clientWidth || 560));
+        const H = stage.clientHeight || 224;
         svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
-        const padL = 36;
-        const padR = 24;
+        const maxTickChars = Math.max(...ticks.map((t) => String(t).length));
+        const padL = Math.max(36, Math.round(maxTickChars * 7.5 + 18));
+        const padR = W < 380 ? 18 : 24;
         const padT = 14;
         const padB = 30;
         const plotW = W - padL - padR;
         const plotH = H - padT - padB;
         const baseline = padT + plotH;
-        const maxY = 40;
-        const xAt = (i) => padL + (i / (d.weeks.length - 1)) * (plotW - 24) + 12;
+        const edgeInset = W < 380 ? 8 : 12;
+        const xAt = (i) => padL + (i / (d.weeks.length - 1)) * (plotW - edgeInset * 2) + edgeInset;
         const yAt = (v) => baseline - (v / maxY) * plotH;
+        const xFontSize = W < 360 ? '9.8' : '11';
 
         let html = `<defs>`;
         SERIES.forEach((s) => {
@@ -2124,17 +2697,17 @@
         });
         html += `</defs>`;
 
-        [0, 10, 20, 30, 40].forEach((tick) => {
+        ticks.forEach((tick) => {
           const y = yAt(tick);
           html += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="${tick === 0 ? '#cfd5ce' : '#ecefe9'}" stroke-width="1" ${tick === 0 ? '' : 'stroke-dasharray="3 3"'} />`;
-          html += `<text x="${padL - 10}" y="${y + 4}" text-anchor="end" font-size="11" fill="#7a837e" font-variant-numeric="tabular-nums">${tick}</text>`;
+          html += `<text x="${padL - 9}" y="${y + 4}" text-anchor="end" font-size="11" fill="#7a837e" font-variant-numeric="tabular-nums">${tick}</text>`;
         });
 
         html += `<line id="guideLine" x1="0" y1="${padT}" x2="0" y2="${baseline}" stroke="#1b3e33" stroke-width="1" stroke-dasharray="3 3" opacity="0" />`;
 
         d.weeks.forEach((wk, i) => {
           const x = xAt(i);
-          html += `<text x="${x}" y="${H - 8}" text-anchor="middle" font-size="11" fill="#6d7671">${wk}</text>`;
+          html += `<text x="${x}" y="${H - 8}" text-anchor="middle" font-size="${xFontSize}" fill="#6d7671">${wk}</text>`;
         });
 
         ['medium', 'starter', 'pro'].forEach((key) => {
@@ -2157,44 +2730,61 @@
         const bandW = plotW / d.weeks.length;
         d.weeks.forEach((_, i) => {
           const x = xAt(i);
-          html += `<rect class="hit-band" data-idx="${i}" x="${Math.max(padL, x - bandW / 2)}" y="${padT}" width="${bandW}" height="${plotH + 14}" fill="transparent" style="cursor:crosshair" />`;
+          const rx = Math.max(padL, Math.min(W - padR - bandW, x - bandW / 2));
+          html += `<rect class="hit-band" data-idx="${i}" x="${rx}" y="${padT}" width="${bandW}" height="${plotH + 14}" fill="transparent" style="cursor:crosshair" />`;
         });
 
         svg.innerHTML = html;
 
         const guide = svg.querySelector('#guideLine');
-        svg.querySelectorAll('.hit-band').forEach((band) => {
-          band.addEventListener('mouseenter', () => {
-            const idx = Number(band.dataset.idx);
-            const x = xAt(idx);
-            guide.setAttribute('x1', x);
-            guide.setAttribute('x2', x);
-            guide.setAttribute('opacity', '0.45');
+        const showTooltipAt = (idx) => {
+          const x = xAt(idx);
+          guide.setAttribute('x1', x);
+          guide.setAttribute('x2', x);
+          guide.setAttribute('opacity', '0.45');
 
-            svg.querySelectorAll('.pt-dot').forEach((dot) => dot.setAttribute('r', '3.6'));
-            svg.querySelectorAll('[data-series-grp]').forEach((grp) => {
-              const dots = grp.querySelectorAll('.pt-dot');
-              if (dots[idx]) dots[idx].setAttribute('r', '5.2');
-            });
-
-            const wkTotal = d.series.starter[idx] + d.series.pro[idx] + d.series.medium[idx];
-            const rows = SERIES.map((s) => {
-              const val = d.series[s.key][idx];
-              return `<div class="tt-row"><span class="tt-key"><span class="series-dot" style="background:${s.color}"></span>${s.label}</span><span class="tt-val tabular">${val} units</span></div>`;
-            }).join('');
-
-            tooltip.innerHTML = `<div class="tt-head"><span>${d.weeks[idx]}</span><span class="tabular">${wkTotal} total</span></div>${rows}`;
-            tooltip.style.left = `${(x / W) * 100}%`;
-            tooltip.style.top = `${28}%`;
-            tooltip.classList.add('visible');
+          svg.querySelectorAll('.pt-dot').forEach((dot) => dot.setAttribute('r', '3.6'));
+          svg.querySelectorAll('[data-series-grp]').forEach((grp) => {
+            const dots = grp.querySelectorAll('.pt-dot');
+            if (dots[idx]) dots[idx].setAttribute('r', '5.2');
           });
-        });
 
-        svg.addEventListener('mouseleave', () => {
+          const wkTotal = d.series.starter[idx] + d.series.pro[idx] + d.series.medium[idx];
+          const rows = SERIES.map((s) => {
+            const val = d.series[s.key][idx];
+            return `<div class="tt-row"><span class="tt-key"><span class="series-dot" style="background:${s.color}"></span>${s.label}</span><span class="tt-val tabular">${val} units</span></div>`;
+          }).join('');
+
+          tooltip.innerHTML = `<div class="tt-head"><span>${d.weeks[idx]}</span><span class="tabular">${wkTotal} total</span></div>${rows}`;
+          tooltip.classList.add('visible');
+
+          // Clamp tooltip horizontally inside chartStage so it never clips on mobile/desktop edges
+          const stageW = stage.clientWidth || W;
+          const ttW = tooltip.offsetWidth || 158;
+          const minLeft = ttW / 2 + 6;
+          const maxLeft = Math.max(minLeft, stageW - ttW / 2 - 6);
+          const clampedLeft = Math.min(maxLeft, Math.max(minLeft, x));
+          tooltip.style.left = `${clampedLeft}px`;
+          tooltip.style.top = `18px`;
+          tooltip.style.transform = 'translate(-50%, 0)';
+        };
+
+        const hideTooltip = () => {
           guide.setAttribute('opacity', '0');
           tooltip.classList.remove('visible');
           svg.querySelectorAll('.pt-dot').forEach((dot) => dot.setAttribute('r', '3.6'));
+        };
+
+        svg.querySelectorAll('.hit-band').forEach((band) => {
+          const idx = Number(band.dataset.idx);
+          band.addEventListener('mouseenter', () => showTooltipAt(idx));
+          band.addEventListener('click', (e) => {
+            e.stopPropagation();
+            showTooltipAt(idx);
+          });
         });
+
+        svg.addEventListener('mouseleave', hideTooltip);
       }
 
       function renderBreakdown() {
@@ -2421,203 +3011,424 @@
            <div class="kv-row"><span>Last Updated</span><span>December 28, 2026</span></div>`
         );
       });
-      document.getElementById('logoutBtn').addEventListener('click', () => {
-        openModal(
-          'Sign out of PRAXIS',
-          '<p>Sign out of <strong>Shimul Roy</strong>’s active session?</p>',
-          '<button class="control-btn" id="modalOk">Cancel</button><button class="control-btn primary" id="confirmSignOut">Sign Out</button>'
-        );
-        document.getElementById('confirmSignOut')?.addEventListener('click', () => {
-          closeModal();
-          toast('Local preview remains signed in');
+      // Track active page view so period switches sync secondary pages cleanly
+      let activeView = 'dashboard';
+
+      // Auth & Session Helpers
+      const loginScreen = document.getElementById('loginScreen');
+      const loginCard = document.getElementById('loginCard');
+      const appShell = document.getElementById('appShell');
+      const loginForm = document.getElementById('loginForm');
+      const loginUserId = document.getElementById('loginUserId');
+      const loginPassword = document.getElementById('loginPassword');
+      const rememberMe = document.getElementById('rememberMe');
+      const loginError = document.getElementById('loginError');
+      const loginErrorText = document.getElementById('loginErrorText');
+      const pwToggleBtn = document.getElementById('pwToggleBtn');
+      const pwEyeOpen = document.getElementById('pwEyeOpen');
+      const pwEyeOff = document.getElementById('pwEyeOff');
+
+      function readStoredSession() {
+        try {
+          const fromLocal = localStorage.getItem(AUTH_CONFIG.storageKey);
+          if (fromLocal) return JSON.parse(fromLocal);
+        } catch (_) {}
+        try {
+          const fromSession = sessionStorage.getItem(AUTH_CONFIG.storageKey);
+          if (fromSession) return JSON.parse(fromSession);
+        } catch (_) {}
+        return null;
+      }
+
+      function isAuthenticated() {
+        const sess = readStoredSession();
+        return Boolean(sess && sess.auth === true && sess.userId === AUTH_CONFIG.userId);
+      }
+
+      function saveSession(persist) {
+        const payload = JSON.stringify({
+          auth: true,
+          userId: AUTH_CONFIG.userId,
+          at: new Date().toISOString()
         });
+        try {
+          localStorage.removeItem(AUTH_CONFIG.storageKey);
+          sessionStorage.removeItem(AUTH_CONFIG.storageKey);
+          if (persist) localStorage.setItem(AUTH_CONFIG.storageKey, payload);
+          else sessionStorage.setItem(AUTH_CONFIG.storageKey, payload);
+        } catch (_) {}
+      }
+
+      function clearSession() {
+        try {
+          localStorage.removeItem(AUTH_CONFIG.storageKey);
+          sessionStorage.removeItem(AUTH_CONFIG.storageKey);
+        } catch (_) {}
+      }
+
+      function showLoginError(msg) {
+        loginErrorText.textContent = msg;
+        loginError.classList.add('show');
+        loginCard.classList.remove('shake');
+        void loginCard.offsetWidth; // Reflow to retrigger shake
+        loginCard.classList.add('shake');
+      }
+
+      function clearLoginError() {
+        loginError.classList.remove('show');
+      }
+
+      function showDashboard() {
+        loginScreen.hidden = true;
+        appShell.hidden = false;
+        clearLoginError();
+        switchView(activeView);
+        renderAll();
+        // Wait one frame so chartStage has final layout width
+        requestAnimationFrame(() => renderChart());
+      }
+
+      function showLogin() {
+        closeModal();
+        closeMobileNav();
+        closeMobileSearch();
+        appShell.hidden = true;
+        loginScreen.hidden = false;
+        loginPassword.value = '';
+        loginPassword.type = 'password';
+        pwEyeOpen.hidden = false;
+        pwEyeOff.hidden = true;
+        pwToggleBtn.setAttribute('aria-pressed', 'false');
+        pwToggleBtn.setAttribute('aria-label', 'Show password');
+        clearLoginError();
+        setTimeout(() => loginUserId.focus(), 40);
+      }
+
+      pwToggleBtn.addEventListener('click', () => {
+        const showing = loginPassword.type === 'text';
+        loginPassword.type = showing ? 'password' : 'text';
+        pwEyeOpen.hidden = !showing;
+        pwEyeOff.hidden = showing;
+        pwToggleBtn.setAttribute('aria-pressed', String(!showing));
+        pwToggleBtn.setAttribute('aria-label', showing ? 'Show password' : 'Hide password');
+        loginPassword.focus();
       });
 
-      // Cmd/Ctrl+K Search
-      const searchInput = document.getElementById('searchInput');
-      const searchDropdown = document.getElementById('searchDropdown');
-      const SEARCH_ITEMS = [
-        { label: 'Total Earnings ($569.48)', tag: 'December 2026', run: () => { switchView('dashboard'); showEarningsModal(); } },
-        { label: 'Praxis Alpha ($277.43)', tag: '48.7% share', run: () => { switchView('dashboard'); showEarningsModal(); } },
-        { label: 'January 2027 Forecast ($391.04)', tag: 'Beta', run: () => { currentMonth = 'jan'; renderAll(); switchView('dashboard'); } },
-        { label: 'Customer Analysis (70% Female)', tag: 'Segments', run: () => { switchView('dashboard'); showCustomerModal(); } },
-        { label: 'Statistics & Tier Matrix', tag: 'Page', run: () => switchView('statistics') },
-        { label: 'Monthly Reports', tag: 'Page', run: () => switchView('reports') },
-        { label: 'Team Directory', tag: 'Page', run: () => switchView('team') },
-        { label: 'Workspace Settings', tag: 'Page', run: () => switchView('settings') }
-      ];
+      [loginUserId, loginPassword].forEach((input) => {
+        input.addEventListener('input', clearLoginError);
+      });
 
-      document.addEventListener('keydown', (e) => {
-        if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
-          e.preventDefault();
-          searchInput.focus();
-        } else if (e.key === 'Escape') {
-          searchDropdown.classList.remove('open');
-          periodMenu.classList.remove('open');
-          closeModal();
+      loginForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const uid = loginUserId.value.trim();
+        const pwd = loginPassword.value;
+        if (!uid || !pwd) {
+          showLoginError('Please enter both User ID and Password.');
+          return;
+        }
+        if (uid === AUTH_CONFIG.userId && pwd === AUTH_CONFIG.password) {
+          saveSession(rememberMe.checked);
+          showDashboard();
+          toast('Signed in to PRAXIS');
+        } else {
+          showLoginError('Invalid User ID or Password. Please try again.');
+          loginPassword.focus();
+          loginPassword.select();
         }
       });
 
-      searchInput.addEventListener('input', () => {
-        const q = searchInput.value.trim().toLowerCase();
-        if (!q) { searchDropdown.classList.remove('open'); return; }
-        const hits = SEARCH_ITEMS.filter((it) => it.label.toLowerCase().includes(q) || it.tag.toLowerCase().includes(q));
-        searchDropdown.innerHTML = hits.length
-          ? hits.slice(0, 6).map((h, i) => `<button class="search-item" data-hit="${i}"><span>${h.label}</span><span class="search-item-tag">${h.tag}</span></button>`).join('')
-          : `<div class="search-item" style="color:#727b76;cursor:default">No results for "${q}"</div>`;
-        searchDropdown.querySelectorAll('[data-hit]').forEach((btn) => {
-          btn.addEventListener('click', (e) => {
-            e.stopPropagation();
-            hits[Number(btn.dataset.hit)].run();
-            searchDropdown.classList.remove('open');
-            searchInput.value = '';
-          });
+      // Sign Out button wired to clear stored session and return to Login screen
+      document.getElementById('logoutBtn').addEventListener('click', () => {
+        openModal(
+          'Sign out of PRAXIS',
+          '<p>Sign out of <strong>Shimul Roy</strong>’s active session and return to the login screen?</p>',
+          '<button class="control-btn" id="modalOk">Cancel</button><button class="control-btn primary" id="confirmSignOut">Sign Out</button>'
+        );
+        document.getElementById('confirmSignOut')?.addEventListener('click', () => {
+          clearSession();
+          showLogin();
+          toast('Signed out');
         });
-        searchDropdown.classList.add('open');
+      });
+
+      // Desktop & Mobile Search (XSS-safe)
+      const searchInput = document.getElementById('searchInput');
+      const searchDropdown = document.getElementById('searchDropdown');
+      const mobileSearchBtn = document.getElementById('mobileSearchBtn');
+      const mobileSearchBar = document.getElementById('mobileSearchBar');
+      const mobileSearchInput = document.getElementById('mobileSearchInput');
+      const mobileSearchClose = document.getElementById('mobileSearchClose');
+      const mobileSearchResults = document.getElementById('mobileSearchResults');
+
+      function getSearchItems() {
+        const d = DATA[currentMonth];
+        return [
+          { label: `Total Earnings ($${fmtMoney(d.totalEarnings)})`, tag: d.label, run: () => { switchView('dashboard'); showEarningsModal(); } },
+          { label: `Praxis Alpha ($${fmtMoney(d.alphaEarnings)})`, tag: `${((d.alphaEarnings / d.totalEarnings) * 100).toFixed(1)}% share`, run: () => { switchView('dashboard'); showEarningsModal(); } },
+          { label: 'January 2027 Forecast ($391.04)', tag: 'Beta', run: () => { currentMonth = 'jan'; syncPeriodMenu(); renderAll(); switchView('dashboard'); } },
+          { label: `Customer Analysis (${d.femaleCount * 10}% Female)`, tag: 'Segments', run: () => { switchView('dashboard'); showCustomerModal(); } },
+          { label: 'Statistics & Tier Matrix', tag: 'Page', run: () => switchView('statistics') },
+          { label: 'Monthly Reports', tag: 'Page', run: () => switchView('reports') },
+          { label: 'My Store Performance', tag: 'Page', run: () => switchView('store') },
+          { label: 'Team Directory (Kartik, Austin)', tag: 'Page', run: () => switchView('team') },
+          { label: 'Notifications', tag: 'Page', run: () => switchView('notifications') },
+          { label: 'Workspace Settings', tag: 'Page', run: () => switchView('settings') }
+        ];
+      }
+
+      function syncPeriodMenu() {
+        periodMenu.querySelectorAll('.popover-item').forEach((el) => {
+          el.classList.toggle('active', el.dataset.month === currentMonth);
+        });
+      }
+
+      function closeMobileSearch() {
+        mobileSearchBar.classList.remove('open');
+        mobileSearchBtn.setAttribute('aria-expanded', 'false');
+        mobileSearchResults.classList.remove('open');
+        mobileSearchInput.value = '';
+      }
+
+      function bindSearch(inputEl, resultsEl, afterSelect) {
+        inputEl.addEventListener('input', () => {
+          const rawQuery = inputEl.value.trim();
+          const q = rawQuery.toLowerCase();
+          if (!q) { resultsEl.classList.remove('open'); return; }
+          const hits = getSearchItems().filter((it) => it.label.toLowerCase().includes(q) || it.tag.toLowerCase().includes(q));
+          resultsEl.innerHTML = hits.length
+            ? hits.slice(0, 6).map((h, i) => `<button type="button" class="search-item" data-hit="${i}"><span>${escapeHtml(h.label)}</span><span class="search-item-tag">${escapeHtml(h.tag)}</span></button>`).join('')
+            : `<div class="search-item" style="color:#727b76;cursor:default">No results for "${escapeHtml(rawQuery)}"</div>`;
+          resultsEl.querySelectorAll('[data-hit]').forEach((btn) => {
+            btn.addEventListener('click', (e) => {
+              e.stopPropagation();
+              hits[Number(btn.dataset.hit)].run();
+              resultsEl.classList.remove('open');
+              inputEl.value = '';
+              if (afterSelect) afterSelect();
+            });
+          });
+          resultsEl.classList.add('open');
+        });
+      }
+
+      bindSearch(searchInput, searchDropdown);
+      bindSearch(mobileSearchInput, mobileSearchResults, closeMobileSearch);
+
+      mobileSearchBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const isOpen = mobileSearchBar.classList.toggle('open');
+        mobileSearchBtn.setAttribute('aria-expanded', String(isOpen));
+        if (isOpen) setTimeout(() => mobileSearchInput.focus(), 40);
+        else mobileSearchResults.classList.remove('open');
+      });
+
+      mobileSearchClose.addEventListener('click', closeMobileSearch);
+
+      document.addEventListener('keydown', (e) => {
+        if (!isAuthenticated()) return;
+        if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+          e.preventDefault();
+          if (window.innerWidth <= 860) {
+            mobileSearchBar.classList.add('open');
+            mobileSearchBtn.setAttribute('aria-expanded', 'true');
+            mobileSearchInput.focus();
+          } else {
+            searchInput.focus();
+          }
+        } else if (e.key === 'Escape') {
+          searchDropdown.classList.remove('open');
+          closeMobileSearch();
+          periodMenu.classList.remove('open');
+          closeModal();
+        }
       });
 
       document.addEventListener('click', () => {
         periodMenu.classList.remove('open');
         periodBtn.setAttribute('aria-expanded', 'false');
         searchDropdown.classList.remove('open');
+        // Hide mobile/tapped chart tooltip when clicking outside
+        const tooltip = document.getElementById('chartTooltip');
+        const guide = document.getElementById('guideLine');
+        if (tooltip) tooltip.classList.remove('visible');
+        if (guide) guide.setAttribute('opacity', '0');
       });
 
-      // Secondary Pages (all aligned with December 2026)
-      const ALT_PAGES = {
-        statistics: {
-          title: 'Statistics',
-          html: `
-            <div class="page-toolbar"><div class="toolbar-left"><h1 class="toolbar-title">Tier Statistics</h1><p class="toolbar-sub">Weekly breakdown across December 1–28, 2026</p></div></div>
-            <div class="kpi-grid">
-              <div class="card kpi-card featured"><div class="kpi-top"><span class="kpi-label">Total Monthly Units</span><span class="delta-pill up tabular">+6.1% vs Nov</span></div><div class="kpi-value tabular">244</div><div class="kpi-foot">Starter + Pro + Medium</div></div>
-              <div class="card kpi-card"><div class="kpi-top"><span class="kpi-label">Top Performing Tier</span></div><div class="kpi-value">Medium</div><div class="kpi-foot">113 units (46.3% volume)</div></div>
-              <div class="card kpi-card"><div class="kpi-top"><span class="kpi-label">Highest Single Week</span></div><div class="kpi-value tabular">85</div><div class="kpi-foot">Dec 22–28 peak week</div></div>
-              <div class="card kpi-card"><div class="kpi-top"><span class="kpi-label">Female Student Share</span></div><div class="kpi-value tabular">70%</div><div class="kpi-foot">868 of 1,240 customers</div></div>
-            </div>
-            <div class="card table-scroll">
-              <table class="data-table">
-                <thead><tr><th>Tier</th><th class="num">Dec 1–7</th><th class="num">Dec 8–14</th><th class="num">Dec 15–21</th><th class="num">Dec 22–28</th><th class="num">Total</th></tr></thead>
-                <tbody>
-                  <tr><td><span class="tier-badge starter">Starter</span></td><td class="num tabular">0</td><td class="num tabular">12</td><td class="num tabular">38</td><td class="num tabular">30</td><td class="num tabular"><strong>80</strong></td></tr>
-                  <tr><td><span class="tier-badge alpha">Pro</span></td><td class="num tabular">12</td><td class="num tabular">4</td><td class="num tabular">20</td><td class="num tabular">15</td><td class="num tabular"><strong>51</strong></td></tr>
-                  <tr><td><span class="tier-badge">Medium</span></td><td class="num tabular">18</td><td class="num tabular">30</td><td class="num tabular">25</td><td class="num tabular">40</td><td class="num tabular"><strong>113</strong></td></tr>
-                  <tr style="background:#fafbfa"><td><strong>All Tiers</strong></td><td class="num tabular"><strong>30</strong></td><td class="num tabular"><strong>46</strong></td><td class="num tabular"><strong>83</strong></td><td class="num tabular"><strong>85</strong></td><td class="num tabular"><strong>244</strong></td></tr>
-                </tbody>
-              </table>
-            </div>`
-        },
-        reports: {
-          title: 'Reports',
-          html: `
-            <div class="page-toolbar"><div class="toolbar-left"><h1 class="toolbar-title">Financial Reports</h1><p class="toolbar-sub">Generated revenue statements and forecasts</p></div></div>
-            <div class="card table-scroll">
-              <table class="data-table">
-                <thead><tr><th>Report</th><th>Period</th><th>Updated</th><th>Status</th><th class="num">Amount</th></tr></thead>
-                <tbody>
-                  <tr><td><strong>Praxis Alpha Performance</strong></td><td>December 2026</td><td>Dec 28, 2026</td><td><span class="status-inline"><span class="status-dot"></span>Ready</span></td><td class="num tabular"><strong>$277.43</strong></td></tr>
-                  <tr><td><strong>All-Category Revenue Rollup</strong></td><td>December 2026</td><td>Dec 28, 2026</td><td><span class="status-inline"><span class="status-dot"></span>Ready</span></td><td class="num tabular"><strong>$569.48</strong></td></tr>
-                  <tr><td><strong>November Closed Statement</strong></td><td>November 2026</td><td>Dec 1, 2026</td><td><span class="tier-badge">Archived</span></td><td class="num tabular"><strong>$498.20</strong></td></tr>
-                  <tr><td><strong>January Forecast Brief</strong></td><td>January 2027</td><td>Dec 28, 2026</td><td><span class="beta-tag">BETA</span></td><td class="num tabular"><strong>$391.04</strong></td></tr>
-                </tbody>
-              </table>
-            </div>`
-        },
-        database: {
-          title: 'Database',
-          html: `
-            <div class="page-toolbar"><div class="toolbar-left"><h1 class="toolbar-title">Database</h1><p class="toolbar-sub">Synced customer records and product catalog</p></div></div>
-            <div class="kpi-grid">
-              <div class="card kpi-card"><div class="kpi-top"><span class="kpi-label">Active Customers</span></div><div class="kpi-value tabular">1,240</div><div class="kpi-foot">Updated Dec 28, 2026</div></div>
-              <div class="card kpi-card"><div class="kpi-top"><span class="kpi-label">Product Tiers</span></div><div class="kpi-value tabular">3</div><div class="kpi-foot">Starter, Pro, Medium</div></div>
-              <div class="card kpi-card featured"><div class="kpi-top"><span class="kpi-label">Praxis Alpha SKUs</span></div><div class="kpi-value tabular">14</div><div class="kpi-foot">All active &amp; reconciled</div></div>
-              <div class="card kpi-card"><div class="kpi-top"><span class="kpi-label">Avg. Order Value</span></div><div class="kpi-value tabular">$23.34</div><div class="kpi-foot">Rolling 30-day average</div></div>
-            </div>`
-        },
-        store: {
-          title: 'My Store',
-          html: `
-            <div class="page-toolbar"><div class="toolbar-left"><h1 class="toolbar-title">My Store</h1><p class="toolbar-sub">December 2026 product line performance</p></div></div>
-            <div class="card table-scroll">
-              <table class="data-table">
-                <thead><tr><th>Product Line</th><th>Share of Revenue</th><th class="num">Dec Revenue</th></tr></thead>
-                <tbody>
-                  <tr><td><strong>Praxis Alpha</strong></td><td style="width:45%"><div class="progress-track"><div class="progress-fill" style="width:48.7%;background:#1b3e33"></div></div></td><td class="num tabular"><strong>$277.43</strong></td></tr>
-                  <tr><td><strong>Medium Tier</strong></td><td><div class="progress-track"><div class="progress-fill" style="width:28.8%;background:#6b7b47"></div></div></td><td class="num tabular"><strong>$164.25</strong></td></tr>
-                  <tr><td><strong>Starter &amp; Pro</strong></td><td><div class="progress-track"><div class="progress-fill" style="width:22.5%;background:#8a938e"></div></div></td><td class="num tabular"><strong>$127.80</strong></td></tr>
-                </tbody>
-              </table>
-            </div>`
-        },
-        promotion: {
-          title: 'Promotion',
-          html: `
-            <div class="page-toolbar"><div class="toolbar-left"><h1 class="toolbar-title">Promotions</h1><p class="toolbar-sub">Active Q4 2026 acquisition campaigns</p></div></div>
-            <div class="kpi-grid">
-              <div class="card kpi-card featured"><div class="kpi-top"><span class="kpi-label">Winter Student Campaign</span></div><div class="kpi-value tabular">70%</div><div class="kpi-foot">Female student conversion share</div></div>
-              <div class="card kpi-card"><div class="kpi-top"><span class="kpi-label">Starter Peak Week</span></div><div class="kpi-value tabular">38</div><div class="kpi-foot">Dec 15–21, 2026</div></div>
-              <div class="card kpi-card"><div class="kpi-top"><span class="kpi-label">Jan 2027 Pre-orders</span></div><div class="kpi-value tabular">$391.04</div><div class="kpi-foot">Beta projection</div></div>
-              <div class="card kpi-card"><div class="kpi-top"><span class="kpi-label">Campaign ROAS</span></div><div class="kpi-value tabular">3.4x</div><div class="kpi-foot">Dec 1–28 blended</div></div>
-            </div>`
-        },
-        team: {
-          title: 'Team',
-          html: `
-            <div class="page-toolbar"><div class="toolbar-left"><h1 class="toolbar-title">Team</h1><p class="toolbar-sub">3 active members in Revenue Workspace</p></div></div>
-            <div class="card table-scroll">
-              <table class="data-table">
-                <thead><tr><th>Member</th><th>Role</th><th>Focus Area</th><th>Status</th></tr></thead>
-                <tbody>
-                  <tr><td><strong>Shimul Roy</strong></td><td>Marketing Head</td><td>Q4 Growth &amp; Student Cohort</td><td><span class="status-inline"><span class="status-dot"></span>Active</span></td></tr>
-                  <tr><td><strong>Kartik</strong></td><td>Revenue Analyst</td><td>Praxis Alpha Forecasting</td><td><span class="status-inline"><span class="status-dot"></span>Active</span></td></tr>
-                  <tr><td><strong>Austin</strong></td><td>Store Operations</td><td>Tier Fulfillment</td><td><span class="status-inline"><span class="status-dot"></span>Active</span></td></tr>
-                </tbody>
-              </table>
-            </div>`
-        },
-        notifications: {
-          title: 'Notifications',
-          html: `
-            <div class="page-toolbar"><div class="toolbar-left"><h1 class="toolbar-title">Notifications</h1><p class="toolbar-sub">Recent system alerts &amp; snapshots</p></div></div>
-            <div class="card table-scroll">
-              <table class="data-table">
-                <thead><tr><th>Event</th><th>Time</th><th>Category</th></tr></thead>
-                <tbody>
-                  <tr><td>December 2026 revenue reached <strong>$569.48</strong> (+14.3% vs Nov)</td><td>Dec 28 · 18 mins ago</td><td><span class="tier-badge alpha">Revenue</span></td></tr>
-                  <tr><td><strong>Medium</strong> tier hit peak weekly volume (40 units)</td><td>Dec 28 · 3 hrs ago</td><td><span class="tier-badge starter">Sales</span></td></tr>
-                  <tr><td>January 2027 forecast refreshed at <strong>$391.04</strong></td><td>Dec 27, 2026</td><td><span class="beta-tag">BETA</span></td></tr>
-                </tbody>
-              </table>
-            </div>`
-        },
-        settings: {
-          title: 'Settings',
-          html: `
-            <div class="page-toolbar"><div class="toolbar-left"><h1 class="toolbar-title">Settings</h1><p class="toolbar-sub">Workspace preferences &amp; defaults</p></div></div>
-            <div class="card" style="padding:10px 20px;">
-              <div class="kv-row"><span>Display Name</span><strong>Shimul Roy</strong></div>
-              <div class="kv-row"><span>Role</span><span>Marketing Head</span></div>
-              <div class="kv-row"><span>Default Period</span><strong>December 2026</strong></div>
-              <div class="kv-row"><span>Currency</span><strong>USD ($)</strong></div>
-              <div class="kv-row"><span>Last Synced</span><span>Dec 28, 2026</span></div>
-            </div>`
-        },
-        trash: {
-          title: 'Trash',
-          html: `
-            <div class="page-toolbar"><div class="toolbar-left"><h1 class="toolbar-title">Trash</h1><p class="toolbar-sub">Deleted exports are kept for 30 days</p></div></div>
-            <div class="card" style="padding:40px 24px;text-align:center;color:#727b76;">No deleted items. Everything in your workspace is active.</div>`
-        },
-        help: {
-          title: 'Help & Docs',
-          html: `
-            <div class="page-toolbar"><div class="toolbar-left"><h1 class="toolbar-title">Help &amp; Documentation</h1><p class="toolbar-sub">Quick reference for using the PRAXIS dashboard</p></div></div>
-            <div class="card" style="padding:18px 20px;line-height:1.7;color:#4e5652;">
-              <p><strong>Period switching:</strong> Select <em>December 2026</em>, <em>November 2026</em>, <em>October 2026</em>, or <em>January 2027 (Forecast)</em> in the toolbar to compare metrics.</p>
-              <p><strong>Chart controls:</strong> Switch between <em>Line</em> and <em>Area</em> views, hover any week for detailed tooltips, and click tier chips to toggle individual lines.</p>
-              <p><strong>Quick search:</strong> Press <code>&#8984;K</code> or <code>Ctrl+K</code> anywhere to jump straight to metrics or pages.</p>
-            </div>`
-        }
-      };
+      // Dynamic Secondary Views (synced to DATA[currentMonth])
+      function buildAltPage(view) {
+        const d = DATA[currentMonth];
+        const sSum = sum(d.series.starter);
+        const pSum = sum(d.series.pro);
+        const mSum = sum(d.series.medium);
+        const totalUnits = sSum + pSum + mSum;
+        const wkTotals = d.weeks.map((_, i) => d.series.starter[i] + d.series.pro[i] + d.series.medium[i]);
+        let peakWkIdx = 0;
+        wkTotals.forEach((v, i) => { if (v > wkTotals[peakWkIdx]) peakWkIdx = i; });
+        const tierList = [
+          { name: 'Starter', total: sSum },
+          { name: 'Pro', total: pSum },
+          { name: 'Medium', total: mSum }
+        ].sort((a, b) => b.total - a.total);
+        const topTier = tierList[0];
+        const fCount = d.femaleCount;
+        const fTotal = Math.round((d.totalCustomers * fCount) / 10);
+        const alphaPct = ((d.alphaEarnings / d.totalEarnings) * 100).toFixed(1);
+        const mediumPct = ((d.mediumEarnings / d.totalEarnings) * 100).toFixed(1);
+        const spPct = ((d.starterProEarnings / d.totalEarnings) * 100).toFixed(1);
+        const avgOrder = totalUnits > 0 ? (d.totalEarnings / totalUnits) : 0;
+
+        // Find highest single-tier weekly peak for Notifications
+        let peakTierName = 'Medium';
+        let peakTierVal = -1;
+        let peakTierWk = d.weeks[0];
+        SERIES.forEach((s) => {
+          d.series[s.key].forEach((val, idx) => {
+            if (val > peakTierVal) {
+              peakTierVal = val;
+              peakTierName = s.label;
+              peakTierWk = d.weeks[idx];
+            }
+          });
+        });
+
+        const pages = {
+          statistics: {
+            title: 'Statistics',
+            html: `
+              <div class="page-toolbar"><div class="toolbar-left"><h1 class="toolbar-title">Tier Statistics</h1><p class="toolbar-sub">Weekly breakdown across ${escapeHtml(d.range)}</p></div></div>
+              <div class="kpi-grid">
+                <div class="card kpi-card featured"><div class="kpi-top"><span class="kpi-label">Total Monthly Units</span><span class="delta-pill up tabular">${fmtDelta(totalUnits, d.totalUnitsPrev)} vs ${escapeHtml(d.prevShort)}</span></div><div class="kpi-value tabular">${totalUnits}</div><div class="kpi-foot">Starter + Pro + Medium</div></div>
+                <div class="card kpi-card"><div class="kpi-top"><span class="kpi-label">Top Performing Tier</span></div><div class="kpi-value">${topTier.name}</div><div class="kpi-foot">${topTier.total} units (${((topTier.total / totalUnits) * 100).toFixed(1)}% volume)</div></div>
+                <div class="card kpi-card"><div class="kpi-top"><span class="kpi-label">Highest Single Week</span></div><div class="kpi-value tabular">${wkTotals[peakWkIdx]}</div><div class="kpi-foot">${escapeHtml(d.weeks[peakWkIdx])} peak week</div></div>
+                <div class="card kpi-card"><div class="kpi-top"><span class="kpi-label">Female Student Share</span></div><div class="kpi-value tabular">${fCount * 10}%</div><div class="kpi-foot">${fTotal.toLocaleString()} of ${d.totalCustomers.toLocaleString()} customers</div></div>
+              </div>
+              <div class="card table-scroll">
+                <table class="data-table">
+                  <thead><tr><th>Tier</th>${d.weeks.map((wk) => `<th class="num">${escapeHtml(wk)}</th>`).join('')}<th class="num">Total</th></tr></thead>
+                  <tbody>
+                    <tr><td><span class="tier-badge starter">Starter</span></td>${d.series.starter.map((v) => `<td class="num tabular">${v}</td>`).join('')}<td class="num tabular"><strong>${sSum}</strong></td></tr>
+                    <tr><td><span class="tier-badge alpha">Pro</span></td>${d.series.pro.map((v) => `<td class="num tabular">${v}</td>`).join('')}<td class="num tabular"><strong>${pSum}</strong></td></tr>
+                    <tr><td><span class="tier-badge">Medium</span></td>${d.series.medium.map((v) => `<td class="num tabular">${v}</td>`).join('')}<td class="num tabular"><strong>${mSum}</strong></td></tr>
+                    <tr style="background:#fafbfa"><td><strong>All Tiers</strong></td>${wkTotals.map((v) => `<td class="num tabular"><strong>${v}</strong></td>`).join('')}<td class="num tabular"><strong>${totalUnits}</strong></td></tr>
+                  </tbody>
+                </table>
+              </div>`
+          },
+          reports: {
+            title: 'Reports',
+            html: `
+              <div class="page-toolbar"><div class="toolbar-left"><h1 class="toolbar-title">Financial Reports</h1><p class="toolbar-sub">Generated revenue statements and forecasts</p></div></div>
+              <div class="card table-scroll">
+                <table class="data-table">
+                  <thead><tr><th>Report</th><th>Period</th><th>Updated</th><th>Status</th><th class="num">Amount</th></tr></thead>
+                  <tbody>
+                    <tr><td><strong>Praxis Alpha Performance</strong></td><td>December 2026</td><td>Dec 28, 2026</td><td><span class="status-inline"><span class="status-dot"></span>Ready</span></td><td class="num tabular"><strong>$277.43</strong></td></tr>
+                    <tr><td><strong>All-Category Revenue Rollup</strong></td><td>December 2026</td><td>Dec 28, 2026</td><td><span class="status-inline"><span class="status-dot"></span>Ready</span></td><td class="num tabular"><strong>$569.48</strong></td></tr>
+                    <tr><td><strong>November Closed Statement</strong></td><td>November 2026</td><td>Dec 1, 2026</td><td><span class="tier-badge">Archived</span></td><td class="num tabular"><strong>$498.20</strong></td></tr>
+                    <tr><td><strong>January Forecast Brief</strong></td><td>January 2027</td><td>Dec 28, 2026</td><td><span class="beta-tag">BETA</span></td><td class="num tabular"><strong>$391.04</strong></td></tr>
+                  </tbody>
+                </table>
+              </div>`
+          },
+          database: {
+            title: 'Database',
+            html: `
+              <div class="page-toolbar"><div class="toolbar-left"><h1 class="toolbar-title">Database</h1><p class="toolbar-sub">Synced customer records for ${escapeHtml(d.label)}</p></div></div>
+              <div class="kpi-grid">
+                <div class="card kpi-card"><div class="kpi-top"><span class="kpi-label">Active Customers</span></div><div class="kpi-value tabular">${d.totalCustomers.toLocaleString()}</div><div class="kpi-foot">${escapeHtml(d.range)}</div></div>
+                <div class="card kpi-card"><div class="kpi-top"><span class="kpi-label">Product Tiers</span></div><div class="kpi-value tabular">3</div><div class="kpi-foot">Starter, Pro, Medium</div></div>
+                <div class="card kpi-card featured"><div class="kpi-top"><span class="kpi-label">Praxis Alpha SKUs</span></div><div class="kpi-value tabular">14</div><div class="kpi-foot">All active &amp; reconciled</div></div>
+                <div class="card kpi-card"><div class="kpi-top"><span class="kpi-label">Avg. Revenue / Unit</span></div><div class="kpi-value tabular">$${fmtMoney(avgOrder)}</div><div class="kpi-foot">${escapeHtml(d.short)} blended</div></div>
+              </div>`
+          },
+          store: {
+            title: 'My Store',
+            html: `
+              <div class="page-toolbar"><div class="toolbar-left"><h1 class="toolbar-title">My Store</h1><p class="toolbar-sub">${escapeHtml(d.label)} product line performance</p></div></div>
+              <div class="card table-scroll">
+                <table class="data-table">
+                  <thead><tr><th>Product Line</th><th>Share of Revenue</th><th class="num">${escapeHtml(d.short)} Revenue</th></tr></thead>
+                  <tbody>
+                    <tr><td><strong>Praxis Alpha</strong></td><td style="width:45%"><div class="progress-track"><div class="progress-fill" style="width:${alphaPct}%;background:#1b3e33"></div></div></td><td class="num tabular"><strong>$${fmtMoney(d.alphaEarnings)}</strong></td></tr>
+                    <tr><td><strong>Medium Tier</strong></td><td><div class="progress-track"><div class="progress-fill" style="width:${mediumPct}%;background:#6b7b47"></div></div></td><td class="num tabular"><strong>$${fmtMoney(d.mediumEarnings)}</strong></td></tr>
+                    <tr><td><strong>Starter &amp; Pro</strong></td><td><div class="progress-track"><div class="progress-fill" style="width:${spPct}%;background:#8a938e"></div></div></td><td class="num tabular"><strong>$${fmtMoney(d.starterProEarnings)}</strong></td></tr>
+                  </tbody>
+                </table>
+              </div>`
+          },
+          promotion: {
+            title: 'Promotion',
+            html: `
+              <div class="page-toolbar"><div class="toolbar-left"><h1 class="toolbar-title">Promotions</h1><p class="toolbar-sub">Active student acquisition campaigns &middot; ${escapeHtml(d.label)}</p></div></div>
+              <div class="kpi-grid">
+                <div class="card kpi-card featured"><div class="kpi-top"><span class="kpi-label">Student Campaign Share</span></div><div class="kpi-value tabular">${fCount * 10}%</div><div class="kpi-foot">Female student conversion share</div></div>
+                <div class="card kpi-card"><div class="kpi-top"><span class="kpi-label">Starter Peak Week</span></div><div class="kpi-value tabular">${Math.max(...d.series.starter)}</div><div class="kpi-foot">${escapeHtml(d.short)} highest week</div></div>
+                <div class="card kpi-card"><div class="kpi-top"><span class="kpi-label">${escapeHtml(d.nextShort)}</span></div><div class="kpi-value tabular">$${fmtMoney(d.nextVal)}</div><div class="kpi-foot">${escapeHtml(d.nextTag)} estimate</div></div>
+                <div class="card kpi-card"><div class="kpi-top"><span class="kpi-label">Campaign ROAS</span></div><div class="kpi-value tabular">3.4x</div><div class="kpi-foot">${escapeHtml(d.short)} blended</div></div>
+              </div>`
+          },
+          team: {
+            title: 'Team',
+            html: `
+              <div class="page-toolbar"><div class="toolbar-left"><h1 class="toolbar-title">Team</h1><p class="toolbar-sub">3 active members in Revenue Workspace</p></div></div>
+              <div class="card table-scroll">
+                <table class="data-table">
+                  <thead><tr><th>Member</th><th>Role</th><th>Focus Area</th><th>Status</th></tr></thead>
+                  <tbody>
+                    <tr><td><strong>Shimul Roy</strong></td><td>Marketing Head</td><td>Q4 Growth &amp; Student Cohort</td><td><span class="status-inline"><span class="status-dot"></span>Active</span></td></tr>
+                    <tr><td><strong>Kartik</strong></td><td>Revenue Analyst</td><td>Praxis Alpha Forecasting</td><td><span class="status-inline"><span class="status-dot"></span>Active</span></td></tr>
+                    <tr><td><strong>Austin</strong></td><td>Store Operations</td><td>Tier Fulfillment</td><td><span class="status-inline"><span class="status-dot"></span>Active</span></td></tr>
+                  </tbody>
+                </table>
+              </div>`
+          },
+          notifications: {
+            title: 'Notifications',
+            html: `
+              <div class="page-toolbar"><div class="toolbar-left"><h1 class="toolbar-title">Notifications</h1><p class="toolbar-sub">System alerts &amp; snapshots for ${escapeHtml(d.label)}</p></div></div>
+              <div class="card table-scroll">
+                <table class="data-table">
+                  <thead><tr><th>Event</th><th>Window</th><th>Category</th></tr></thead>
+                  <tbody>
+                    <tr><td>${escapeHtml(d.label)} revenue reached <strong>$${fmtMoney(d.totalEarnings)}</strong> (${fmtDelta(d.totalEarnings, d.prevEarnings)} vs ${escapeHtml(d.prevShort)})</td><td>${escapeHtml(d.range)}</td><td><span class="tier-badge alpha">Revenue</span></td></tr>
+                    <tr><td><strong>${peakTierName}</strong> tier hit peak weekly volume (${peakTierVal} units)</td><td>${escapeHtml(peakTierWk)}</td><td><span class="tier-badge starter">Sales</span></td></tr>
+                    <tr><td>${escapeHtml(d.nextShort)} recorded at <strong>$${fmtMoney(d.nextVal)}</strong></td><td>${escapeHtml(d.nextDesc)}</td><td><span class="beta-tag">${escapeHtml(d.nextTag)}</span></td></tr>
+                  </tbody>
+                </table>
+              </div>`
+          },
+          settings: {
+            title: 'Settings',
+            html: `
+              <div class="page-toolbar"><div class="toolbar-left"><h1 class="toolbar-title">Settings</h1><p class="toolbar-sub">Workspace preferences &amp; defaults</p></div></div>
+              <div class="card" style="padding:10px 20px;">
+                <div class="kv-row"><span>Display Name</span><strong>Shimul Roy</strong></div>
+                <div class="kv-row"><span>User ID</span><strong class="tabular">${escapeHtml(AUTH_CONFIG.userId)}</strong></div>
+                <div class="kv-row"><span>Role</span><span>Marketing Head</span></div>
+                <div class="kv-row"><span>Selected Period</span><strong>${escapeHtml(d.label)}</strong></div>
+                <div class="kv-row"><span>Currency</span><strong>USD ($)</strong></div>
+                <div class="kv-row"><span>Last Synced</span><span>Dec 28, 2026</span></div>
+              </div>`
+          },
+          trash: {
+            title: 'Trash',
+            html: `
+              <div class="page-toolbar"><div class="toolbar-left"><h1 class="toolbar-title">Trash</h1><p class="toolbar-sub">Deleted exports are kept for 30 days</p></div></div>
+              <div class="card" style="padding:40px 24px;text-align:center;color:#727b76;">No deleted items. Everything in your workspace is active.</div>`
+          },
+          help: {
+            title: 'Help & Docs',
+            html: `
+              <div class="page-toolbar"><div class="toolbar-left"><h1 class="toolbar-title">Help &amp; Documentation</h1><p class="toolbar-sub">Quick reference for using the PRAXIS dashboard</p></div></div>
+              <div class="card" style="padding:18px 20px;line-height:1.7;color:#4e5652;">
+                <p><strong>Period switching:</strong> Select <em>December 2026</em>, <em>November 2026</em>, <em>October 2026</em>, or <em>January 2027 (Forecast)</em> in the toolbar to compare metrics across Dashboard, Statistics, My Store, and Notifications.</p>
+                <p><strong>Chart controls:</strong> Switch between <em>Line</em> and <em>Area</em> views, hover or tap any week for detailed tooltips, and click tier chips to toggle individual lines.</p>
+                <p><strong>Quick search:</strong> Press <code>&#8984;K</code> / <code>Ctrl+K</code> on desktop or tap the search icon on mobile to jump straight to metrics or pages.</p>
+              </div>`
+          }
+        };
+        return pages[view] || null;
+      }
 
       const dashboardView = document.getElementById('view-dashboard');
       const altView = document.getElementById('view-alt');
@@ -2631,6 +3442,7 @@
       }
 
       function switchView(view) {
+        activeView = view;
         document.querySelectorAll('.nav-btn[data-view]').forEach((b) => {
           b.classList.toggle('active', b.dataset.view === view);
         });
@@ -2638,14 +3450,28 @@
           topTitle.textContent = 'Dashboard';
           dashboardView.classList.add('active');
           altView.classList.remove('active');
-        } else if (ALT_PAGES[view]) {
-          topTitle.textContent = ALT_PAGES[view].title;
-          altView.innerHTML = ALT_PAGES[view].html;
-          dashboardView.classList.remove('active');
-          altView.classList.add('active');
+          requestAnimationFrame(() => renderChart());
+        } else {
+          const page = buildAltPage(view);
+          if (page) {
+            topTitle.textContent = page.title;
+            altView.innerHTML = page.html;
+            dashboardView.classList.remove('active');
+            altView.classList.add('active');
+          }
         }
         closeMobileNav();
       }
+
+      // Hook period change so active secondary views also refresh immediately
+      const origRenderAll = renderAll;
+      renderAll = function () {
+        origRenderAll();
+        if (activeView !== 'dashboard') {
+          const page = buildAltPage(activeView);
+          if (page) altView.innerHTML = page.html;
+        }
+      };
 
       document.querySelectorAll('.nav-btn[data-view]').forEach((btn) => {
         btn.addEventListener('click', () => switchView(btn.dataset.view));
@@ -2657,19 +3483,24 @@
       });
       backdrop.addEventListener('click', closeMobileNav);
 
-      // Initial render (December 2026)
-      renderAll();
-
       if (window.ResizeObserver) {
         const stageEl = document.getElementById('chartStage');
-        let lastW = Math.round(stageEl.clientWidth);
+        let lastW = 0;
         new ResizeObserver(() => {
+          if (appShell.hidden) return;
           const w = Math.round(stageEl.clientWidth);
           if (w > 0 && Math.abs(w - lastW) > 2) {
             lastW = w;
             renderChart();
           }
         }).observe(stageEl);
+      }
+
+      // Boot: restore session if authenticated, otherwise show Login Gate
+      if (isAuthenticated()) {
+        showDashboard();
+      } else {
+        showLogin();
       }
     })();
   </script>
