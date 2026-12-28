@@ -1357,6 +1357,87 @@
       background: #8c9490;
     }
 
+    /* Notifications Controls */
+    .notif-toolbar-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .notif-filters {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .notif-chip {
+      height: 30px;
+      padding: 0 11px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+    }
+
+    .notif-chip:hover {
+      background: var(--bg-subtle);
+      border-color: var(--border-strong);
+    }
+
+    .notif-chip.active {
+      background: var(--forest-800);
+      border-color: var(--forest-800);
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .notif-event-cell {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      line-height: 1.4;
+    }
+
+    .notif-unread-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--olive-500);
+      margin-top: 5px;
+      flex-shrink: 0;
+    }
+
+    .notif-unread-dot.read {
+      background: transparent;
+      border: 1px solid #d5dbd3;
+    }
+
+    .notif-sub {
+      display: block;
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 1px;
+    }
+
+    .notif-time {
+      color: var(--text-muted);
+      font-size: 12px;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .notif-time.fresh {
+      color: var(--forest-800);
+      font-weight: 600;
+    }
+
     /* Views */
     .view-panel {
       display: none;
@@ -2122,7 +2203,7 @@
         <button class="nav-btn" data-view="notifications">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
           <span>Notifications</span>
-          <span class="nav-count">3</span>
+          <span class="nav-count" id="notifCountBadge">12</span>
         </button>
         <button class="nav-btn" data-view="settings">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 .99-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.01a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51.99H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
@@ -2174,7 +2255,7 @@
 
           <button class="icon-btn" id="notifQuickBtn" aria-label="Notifications">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
-            <span class="notif-dot"></span>
+            <span class="notif-dot" id="topNotifDot"></span>
           </button>
 
           <span class="profile-divider" aria-hidden="true"></span>
@@ -2226,6 +2307,18 @@
                   </button>
                   <button class="popover-item" data-month="oct">
                     <span>October 2026</span><span class="popover-badge">Closed</span>
+                  </button>
+                  <button class="popover-item" data-month="sep">
+                    <span>September 2026</span><span class="popover-badge">Closed</span>
+                  </button>
+                  <button class="popover-item" data-month="aug">
+                    <span>August 2026</span><span class="popover-badge">Closed</span>
+                  </button>
+                  <button class="popover-item" data-month="jul">
+                    <span>July 2026</span><span class="popover-badge">Closed</span>
+                  </button>
+                  <button class="popover-item" data-month="jun">
+                    <span>June 2026</span><span class="popover-badge">Closed</span>
                   </button>
                   <button class="popover-item" data-month="jan">
                     <span>January 2027</span><span class="popover-badge">Forecast</span>
@@ -2489,10 +2582,10 @@
           totalCustomers: 1240,
           femaleCount: 7,
           recent: [
-            { name: 'Emily Carter', email: 'e.carter@mit.edu · MIT, USA', product: 'Praxis Alpha', tierClass: 'alpha', date: 'Dec 28', amount: '$49.00' },
-            { name: 'Lucas Meyer', email: 'l.meyer@tum.de · TU Munich, DE', product: 'Medium Plan', tierClass: '', date: 'Dec 27', amount: '$29.00' },
-            { name: 'Priya Nair', email: 'p.nair@utoronto.ca · UofT, CA', product: 'Starter Plan', tierClass: 'starter', date: 'Dec 26', amount: '$19.00' },
-            { name: 'Hannah Davies', email: 'h.davies@ucl.ac.uk · UCL, UK', product: 'Praxis Alpha', tierClass: 'alpha', date: 'Dec 24', amount: '$79.00' }
+            { name: 'Emily Carter', email: 'e.carter@mit.edu · MIT, USA', product: 'Praxis Alpha', tierClass: 'alpha', date: 'Dec 25', daysAgo: 3, amount: '$49.00' },
+            { name: 'Lucas Meyer', email: 'l.meyer@tum.de · TU Munich, DE', product: 'Medium Plan', tierClass: '', date: 'Dec 21', daysAgo: 7, amount: '$29.00' },
+            { name: 'Priya Nair', email: 'p.nair@utoronto.ca · UofT, CA', product: 'Starter Plan', tierClass: 'starter', date: 'Dec 14', daysAgo: 14, amount: '$19.00' },
+            { name: 'Hannah Davies', email: 'h.davies@ucl.ac.uk · UCL, UK', product: 'Praxis Alpha', tierClass: 'alpha', date: 'Dec 8', daysAgo: 20, amount: '$79.00' }
           ]
         },
         nov: {
@@ -2520,10 +2613,10 @@
           totalCustomers: 1180,
           femaleCount: 6,
           recent: [
-            { name: 'Sophia Lindholm', email: 's.lindholm@kth.se · KTH, SE', product: 'Praxis Alpha', tierClass: 'alpha', date: 'Nov 29', amount: '$49.00' },
-            { name: 'Daniel Park', email: 'd.park@nus.edu.sg · NUS, SG', product: 'Medium Plan', tierClass: '', date: 'Nov 27', amount: '$29.00' },
-            { name: 'Chloe Martin', email: 'c.martin@unimelb.edu.au · AU', product: 'Starter Plan', tierClass: 'starter', date: 'Nov 24', amount: '$19.00' },
-            { name: 'Mateo Silva', email: 'm.silva@tudelft.nl · Delft, NL', product: 'Praxis Alpha', tierClass: 'alpha', date: 'Nov 20', amount: '$49.00' }
+            { name: 'Sophia Lindholm', email: 's.lindholm@kth.se · KTH, SE', product: 'Praxis Alpha', tierClass: 'alpha', date: 'Nov 27', daysAgo: 3, amount: '$49.00' },
+            { name: 'Daniel Park', email: 'd.park@nus.edu.sg · NUS, SG', product: 'Medium Plan', tierClass: '', date: 'Nov 23', daysAgo: 7, amount: '$29.00' },
+            { name: 'Chloe Martin', email: 'c.martin@unimelb.edu.au · AU', product: 'Starter Plan', tierClass: 'starter', date: 'Nov 17', daysAgo: 13, amount: '$19.00' },
+            { name: 'Mateo Silva', email: 'm.silva@tudelft.nl · Delft, NL', product: 'Praxis Alpha', tierClass: 'alpha', date: 'Nov 10', daysAgo: 20, amount: '$49.00' }
           ]
         },
         oct: {
@@ -2551,10 +2644,134 @@
           totalCustomers: 1100,
           femaleCount: 7,
           recent: [
-            { name: 'Yuki Tanaka', email: 'y.tanaka@u-tokyo.ac.jp · JP', product: 'Praxis Alpha', tierClass: 'alpha', date: 'Oct 30', amount: '$49.00' },
-            { name: 'Claire Laurent', email: 'c.laurent@psl.eu · PSL, FR', product: 'Medium Plan', tierClass: '', date: 'Oct 26', amount: '$29.00' },
-            { name: 'Noah Byrne', email: 'n.byrne@tcd.ie · Trinity, IE', product: 'Starter Plan', tierClass: 'starter', date: 'Oct 22', amount: '$19.00' },
-            { name: 'Ananya Rao', email: 'a.rao@stanford.edu · USA', product: 'Praxis Alpha', tierClass: 'alpha', date: 'Oct 18', amount: '$49.00' }
+            { name: 'Yuki Tanaka', email: 'y.tanaka@u-tokyo.ac.jp · JP', product: 'Praxis Alpha', tierClass: 'alpha', date: 'Oct 28', daysAgo: 3, amount: '$49.00' },
+            { name: 'Claire Laurent', email: 'c.laurent@psl.eu · PSL, FR', product: 'Medium Plan', tierClass: '', date: 'Oct 23', daysAgo: 8, amount: '$29.00' },
+            { name: 'Noah Byrne', email: 'n.byrne@tcd.ie · Trinity, IE', product: 'Starter Plan', tierClass: 'starter', date: 'Oct 16', daysAgo: 15, amount: '$19.00' },
+            { name: 'Ananya Rao', email: 'a.rao@stanford.edu · USA', product: 'Praxis Alpha', tierClass: 'alpha', date: 'Oct 11', daysAgo: 20, amount: '$49.00' }
+          ]
+        },
+        sep: {
+          label: 'September 2026',
+          short: 'Sep 2026',
+          range: 'Sep 1–30, 2026',
+          prevShort: 'Aug',
+          weeks: ['Sep 1–7', 'Sep 8–14', 'Sep 15–21', 'Sep 22–30'],
+          series: {
+            starter: [5, 9, 18, 17],
+            pro: [7, 8, 13, 12],
+            medium: [12, 16, 21, 24]
+          },
+          totalUnitsPrev: 148,
+          totalEarnings: 389.10,
+          prevEarnings: 356.40,
+          alphaEarnings: 188.60,
+          mediumEarnings: 112.90,
+          starterProEarnings: 87.60,
+          nextLabel: 'Next Month (Oct 2026)',
+          nextShort: 'Oct 2026 Actual',
+          nextTag: 'ACTUAL',
+          nextVal: 412.65,
+          nextDesc: 'Closed period revenue total',
+          totalCustomers: 1020,
+          femaleCount: 6,
+          recent: [
+            { name: 'Emma Johansson', email: 'e.johansson@lu.se · Lund, SE', product: 'Praxis Alpha', tierClass: 'alpha', date: 'Sep 26', daysAgo: 4, amount: '$49.00' },
+            { name: 'Ethan Wright', email: 'e.wright@ed.ac.uk · Edinburgh, UK', product: 'Medium Plan', tierClass: '', date: 'Sep 21', daysAgo: 9, amount: '$29.00' },
+            { name: 'Mei-Ling Zhou', email: 'm.zhou@ntu.edu.sg · NTU, SG', product: 'Starter Plan', tierClass: 'starter', date: 'Sep 15', daysAgo: 15, amount: '$19.00' },
+            { name: 'Sofia Rossi', email: 's.rossi@polimi.it · PoliMi, IT', product: 'Praxis Alpha', tierClass: 'alpha', date: 'Sep 9', daysAgo: 21, amount: '$49.00' }
+          ]
+        },
+        aug: {
+          label: 'August 2026',
+          short: 'Aug 2026',
+          range: 'Aug 1–31, 2026',
+          prevShort: 'Jul',
+          weeks: ['Aug 1–7', 'Aug 8–14', 'Aug 15–21', 'Aug 22–31'],
+          series: {
+            starter: [4, 10, 14, 15],
+            pro: [6, 9, 11, 10],
+            medium: [11, 15, 20, 23]
+          },
+          totalUnitsPrev: 134,
+          totalEarnings: 356.40,
+          prevEarnings: 318.90,
+          alphaEarnings: 171.20,
+          mediumEarnings: 104.70,
+          starterProEarnings: 80.50,
+          nextLabel: 'Next Month (Sep 2026)',
+          nextShort: 'Sep 2026 Actual',
+          nextTag: 'ACTUAL',
+          nextVal: 389.10,
+          nextDesc: 'Closed period revenue total',
+          totalCustomers: 940,
+          femaleCount: 7,
+          recent: [
+            { name: 'Zoe Campbell', email: 'z.campbell@mcgill.ca · McGill, CA', product: 'Praxis Alpha', tierClass: 'alpha', date: 'Aug 27', daysAgo: 4, amount: '$49.00' },
+            { name: 'Jonas Berg', email: 'j.berg@rwth-aachen.de · DE', product: 'Medium Plan', tierClass: '', date: 'Aug 21', daysAgo: 10, amount: '$29.00' },
+            { name: 'Hana Sato', email: 'h.sato@kyoto-u.ac.jp · JP', product: 'Starter Plan', tierClass: 'starter', date: 'Aug 16', daysAgo: 15, amount: '$19.00' },
+            { name: 'Ava Patel', email: 'a.patel@nyu.edu · NYU, USA', product: 'Praxis Alpha', tierClass: 'alpha', date: 'Aug 10', daysAgo: 21, amount: '$49.00' }
+          ]
+        },
+        jul: {
+          label: 'July 2026',
+          short: 'Jul 2026',
+          range: 'Jul 1–31, 2026',
+          prevShort: 'Jun',
+          weeks: ['Jul 1–7', 'Jul 8–14', 'Jul 15–21', 'Jul 22–31'],
+          series: {
+            starter: [3, 8, 13, 14],
+            pro: [5, 7, 10, 9],
+            medium: [10, 14, 19, 22]
+          },
+          totalUnitsPrev: 118,
+          totalEarnings: 318.90,
+          prevEarnings: 284.50,
+          alphaEarnings: 152.40,
+          mediumEarnings: 93.80,
+          starterProEarnings: 72.70,
+          nextLabel: 'Next Month (Aug 2026)',
+          nextShort: 'Aug 2026 Actual',
+          nextTag: 'ACTUAL',
+          nextVal: 356.40,
+          nextDesc: 'Closed period revenue total',
+          totalCustomers: 870,
+          femaleCount: 6,
+          recent: [
+            { name: 'Freya Hansen', email: 'f.hansen@ku.dk · UCPH, DK', product: 'Praxis Alpha', tierClass: 'alpha', date: 'Jul 28', daysAgo: 3, amount: '$49.00' },
+            { name: 'Jack Wilson', email: 'j.wilson@usyd.edu.au · AU', product: 'Medium Plan', tierClass: '', date: 'Jul 22', daysAgo: 9, amount: '$29.00' },
+            { name: 'Min-Seo Lee', email: 'm.lee@kaist.ac.kr · KAIST, KR', product: 'Starter Plan', tierClass: 'starter', date: 'Jul 15', daysAgo: 16, amount: '$19.00' },
+            { name: 'Elena Novak', email: 'e.novak@uva.nl · UvA, NL', product: 'Praxis Alpha', tierClass: 'alpha', date: 'Jul 8', daysAgo: 23, amount: '$49.00' }
+          ]
+        },
+        jun: {
+          label: 'June 2026',
+          short: 'Jun 2026',
+          range: 'Jun 1–30, 2026',
+          prevShort: 'May',
+          weeks: ['Jun 1–7', 'Jun 8–14', 'Jun 15–21', 'Jun 22–30'],
+          series: {
+            starter: [2, 7, 11, 12],
+            pro: [4, 6, 9, 8],
+            medium: [9, 13, 17, 20]
+          },
+          totalUnitsPrev: 106,
+          totalEarnings: 284.50,
+          prevEarnings: 258.00,
+          alphaEarnings: 135.80,
+          mediumEarnings: 84.20,
+          starterProEarnings: 64.50,
+          nextLabel: 'Next Month (Jul 2026)',
+          nextShort: 'Jul 2026 Actual',
+          nextTag: 'ACTUAL',
+          nextVal: 318.90,
+          nextDesc: 'Closed period revenue total',
+          totalCustomers: 810,
+          femaleCount: 7,
+          recent: [
+            { name: 'Charlotte Green', email: 'c.green@cam.ac.uk · UK', product: 'Praxis Alpha', tierClass: 'alpha', date: 'Jun 26', daysAgo: 4, amount: '$49.00' },
+            { name: 'Lukas Hoffmann', email: 'l.hoffmann@lmu.de · LMU, DE', product: 'Medium Plan', tierClass: '', date: 'Jun 19', daysAgo: 11, amount: '$29.00' },
+            { name: 'Riya Sharma', email: 'r.sharma@waterloo.ca · CA', product: 'Starter Plan', tierClass: 'starter', date: 'Jun 13', daysAgo: 17, amount: '$19.00' },
+            { name: 'Maya Chen', email: 'm.chen@ucla.edu · UCLA, USA', product: 'Praxis Alpha', tierClass: 'alpha', date: 'Jun 6', daysAgo: 24, amount: '$49.00' }
           ]
         },
         jan: {
@@ -2582,13 +2799,15 @@
           totalCustomers: 1310,
           femaleCount: 8,
           recent: [
-            { name: 'Olivia Bennett', email: 'o.bennett@ox.ac.uk · Oxford, UK', product: 'Praxis Alpha', tierClass: 'alpha', date: 'Jan 3', amount: '$49.00' },
-            { name: 'Grace Kim', email: 'g.kim@snu.ac.kr · SNU, KR', product: 'Starter Plan', tierClass: 'starter', date: 'Jan 8', amount: '$19.00' },
-            { name: 'Liam O\'Connor', email: 'l.oconnor@ubc.ca · UBC, CA', product: 'Medium Plan', tierClass: '', date: 'Jan 15', amount: '$29.00' },
-            { name: 'Mia Weber', email: 'm.weber@ethz.ch · ETH, CH', product: 'Praxis Alpha', tierClass: 'alpha', date: 'Jan 22', amount: '$79.00' }
+            { name: 'Olivia Bennett', email: 'o.bennett@ox.ac.uk · Oxford, UK', product: 'Praxis Alpha', tierClass: 'alpha', date: 'Jan 3', daysAgo: 3, amount: '$49.00' },
+            { name: 'Grace Kim', email: 'g.kim@snu.ac.kr · SNU, KR', product: 'Starter Plan', tierClass: 'starter', date: 'Jan 9', daysAgo: 7, amount: '$19.00' },
+            { name: 'Liam O\'Connor', email: 'l.oconnor@ubc.ca · UBC, CA', product: 'Medium Plan', tierClass: '', date: 'Jan 16', daysAgo: 14, amount: '$29.00' },
+            { name: 'Mia Weber', email: 'm.weber@ethz.ch · ETH, CH', product: 'Praxis Alpha', tierClass: 'alpha', date: 'Jan 24', daysAgo: 21, amount: '$79.00' }
           ]
         }
       };
+
+      const HISTORY_MONTHS = ['jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
 
       const SERIES = [
         { key: 'starter', label: 'Starter', color: '#6b7b47' },
@@ -3316,6 +3535,205 @@
 
       let lastPresenceBucket = getTeamPresence().bucket;
 
+      // Dynamic Notifications Feed (shuffles order & realistic timestamps every 1 minute)
+      const NOTIF_INTERVAL_MS = 60 * 1000;
+      let notifFilter = 'all';
+      let notifShuffleOffset = 0;
+      let notifAllRead = false;
+      let lastNotifBucket = Math.floor(Date.now() / NOTIF_INTERVAL_MS);
+
+      const NOTIF_TIME_POOL = [
+        { label: '2m ago', mins: 2 },
+        { label: '4m ago', mins: 4 },
+        { label: '7m ago', mins: 7 },
+        { label: '12m ago', mins: 12 },
+        { label: '17m ago', mins: 17 },
+        { label: '20m ago', mins: 20 },
+        { label: '34m ago', mins: 34 },
+        { label: '51m ago', mins: 51 },
+        { label: '1h ago', mins: 60 },
+        { label: '2h ago', mins: 120 },
+        { label: '4h ago', mins: 240 },
+        { label: '5h ago', mins: 300 },
+        { label: '6h ago', mins: 360 },
+        { label: '1d ago', mins: 1440 }
+      ];
+
+      function syncNotifBadges(count) {
+        const badge = document.getElementById('notifCountBadge');
+        const dot = document.getElementById('topNotifDot');
+        if (badge) {
+          if (notifAllRead || count <= 0) {
+            badge.style.display = 'none';
+            badge.textContent = '0';
+          } else {
+            badge.style.display = '';
+            badge.textContent = String(count);
+          }
+        }
+        if (dot) {
+          dot.style.display = (notifAllRead || count <= 0) ? 'none' : '';
+        }
+      }
+
+      function buildNotificationsList(d, peakTierName, peakTierVal, peakTierWk) {
+        const seedBase = Math.floor(Date.now() / NOTIF_INTERVAL_MS) + notifShuffleOffset * 97;
+        const alphaPct = ((d.alphaEarnings / d.totalEarnings) * 100).toFixed(1);
+        const fCount = d.femaleCount;
+        const fTotal = Math.round((d.totalCustomers * fCount) / 10);
+
+        // Non-sales operational, team, software update, and resolved issue pool
+        const nonSalesPool = [
+          {
+            html: `<strong>Kartik</strong> updated the <strong>${escapeHtml(d.nextShort)}</strong> model at <strong>$${fmtMoney(d.nextVal)}</strong>`,
+            sub: `Revenue Analyst &middot; Forecast snapshot (${escapeHtml(d.nextTag)})`,
+            cat: 'Team',
+            key: 'team',
+            badgeClass: 'tier-badge alpha'
+          },
+          {
+            html: `<strong>Austin</strong> resolved fulfillment sync delay for EU university orders`,
+            sub: `Store Operations &middot; Queue cleared in 6 min`,
+            cat: 'Issue',
+            key: 'issue',
+            badgeClass: 'tier-badge'
+          },
+          {
+            html: `<strong>Shimul Roy</strong> reviewed ${escapeHtml(d.short)} acquisition funnel &amp; retention cohort`,
+            sub: `Marketing Head &middot; ${fCount * 10}% female student share`,
+            cat: 'Team',
+            key: 'team',
+            badgeClass: 'tier-badge alpha'
+          },
+          {
+            html: `<strong>Software update v2.4.2</strong> deployed &mdash; CSV UTF-8 export &amp; chart scaling patch`,
+            sub: `Release Notes &middot; Zero downtime rollout`,
+            cat: 'Update',
+            key: 'update',
+            badgeClass: 'tier-badge starter'
+          },
+          {
+            html: `<strong>Kartik</strong> reconciled <strong>${escapeHtml(d.short)}</strong> payout ledger &amp; tier margins`,
+            sub: `Praxis Alpha ($${fmtMoney(d.alphaEarnings)}) &middot; Medium ($${fmtMoney(d.mediumEarnings)})`,
+            cat: 'Team',
+            key: 'team',
+            badgeClass: 'tier-badge alpha'
+          },
+          {
+            html: `<strong>Austin</strong> verified inventory &amp; pricing across <strong>14 Praxis Alpha SKUs</strong>`,
+            sub: `Store Operations &middot; All links &amp; checkouts healthy`,
+            cat: 'Team',
+            key: 'team',
+            badgeClass: 'tier-badge alpha'
+          },
+          {
+            html: `Minor latency spike detected on <strong>Europe-West</strong> API node (resolved)`,
+            sub: `Monitoring &middot; Response time back to 84ms`,
+            cat: 'Issue',
+            key: 'issue',
+            badgeClass: 'tier-badge'
+          },
+          {
+            html: `Webhook retry succeeded for monthly invoice batch <strong>#4821</strong>`,
+            sub: `Billing Monitor &middot; 0 failed callbacks remaining`,
+            cat: 'Issue',
+            key: 'issue',
+            badgeClass: 'tier-badge'
+          },
+          {
+            html: `<strong>Mobile UI patch</strong> live &mdash; horizontal table scroll &amp; tooltip clamping improved`,
+            sub: `Product Update &middot; Tested on 320px–1440px`,
+            cat: 'Update',
+            key: 'update',
+            badgeClass: 'tier-badge starter'
+          },
+          {
+            html: `University email allowlist updated (<code>.ac.uk</code>, <code>.de</code>, <code>.edu.au</code>, <code>.ac.jp</code>)`,
+            sub: `Auth &amp; Validation &middot; Auto-verification enabled`,
+            cat: 'Update',
+            key: 'update',
+            badgeClass: 'tier-badge starter'
+          },
+          {
+            html: `Nightly analytics backup completed for <strong>${d.totalCustomers.toLocaleString()}</strong> student profiles`,
+            sub: `${fTotal.toLocaleString()} female &middot; ${(d.totalCustomers - fTotal).toLocaleString()} male records verified`,
+            cat: 'System',
+            key: 'system',
+            badgeClass: 'tier-badge'
+          },
+          {
+            html: `1 duplicate student signup flagged and merged automatically`,
+            sub: `Data Hygiene &middot; No manual review needed`,
+            cat: 'Issue',
+            key: 'issue',
+            badgeClass: 'tier-badge'
+          },
+          {
+            html: `SSL certificate auto-renewal verified &amp; scheduled for <strong>Jan 12, 2027</strong>`,
+            sub: `Security Check &middot; TLS 1.3 enforced`,
+            cat: 'System',
+            key: 'system',
+            badgeClass: 'tier-badge'
+          },
+          {
+            html: `Praxis Alpha tracking ${alphaPct}% revenue share for <strong>${escapeHtml(d.short)}</strong>`,
+            sub: `Analytics Sync &middot; Peak tier: ${escapeHtml(peakTierName)} (${peakTierVal} in ${escapeHtml(peakTierWk)})`,
+            cat: 'System',
+            key: 'system',
+            badgeClass: 'beta-tag'
+          }
+        ];
+
+        // Pick 10 shuffled operational/team/update/issue items with realistic 2m–1d timestamps
+        const shuffledOps = nonSalesPool.slice();
+        for (let i = shuffledOps.length - 1; i > 0; i--) {
+          const j = hashPresence(seedBase * 13 + i * 29 + 5) % (i + 1);
+          [shuffledOps[i], shuffledOps[j]] = [shuffledOps[j], shuffledOps[i]];
+        }
+        const pickedOps = shuffledOps.slice(0, 10);
+
+        const timePool = NOTIF_TIME_POOL.slice();
+        for (let i = timePool.length - 1; i > 0; i--) {
+          const j = hashPresence(seedBase * 41 + i * 17 + 3) % (i + 1);
+          [timePool[i], timePool[j]] = [timePool[j], timePool[i]];
+        }
+        const chosenTimes = timePool.slice(0, 9);
+        const fastPick = NOTIF_TIME_POOL[hashPresence(seedBase * 7 + 11) % 3];
+        if (!chosenTimes.some((t) => t.mins === fastPick.mins)) {
+          chosenTimes.push(fastPick);
+        } else {
+          chosenTimes.push(timePool.find((t) => !chosenTimes.some((c) => c.mins === t.mins)) || NOTIF_TIME_POOL[4]);
+        }
+        chosenTimes.sort((a, b) => a.mins - b.mins);
+
+        const opsFeed = pickedOps.map((item, idx) => ({
+          ...item,
+          timeLabel: chosenTimes[idx].label,
+          mins: chosenTimes[idx].mins,
+          unread: !notifAllRead && chosenTimes[idx].mins <= 60
+        }));
+
+        // Sales notifications are deliberately RARE (max 2 items, spaced 3–20+ days apart matching Recent Activity)
+        const latestSale = d.recent[0];
+        const olderSale = d.recent[1 + (hashPresence(seedBase + 19) % Math.max(1, d.recent.length - 1))];
+        const salesFeed = [latestSale, olderSale].filter(Boolean).map((ord) => {
+          const dAgo = ord.daysAgo || 4;
+          return {
+            html: `Order confirmed: <strong>${escapeHtml(ord.name)}</strong> &mdash; <strong>${escapeHtml(ord.product)}</strong> (${escapeHtml(ord.amount)})`,
+            sub: `${escapeHtml(ord.email)} &middot; ${escapeHtml(ord.date)}`,
+            cat: 'Sales',
+            key: 'sales',
+            badgeClass: 'tier-badge starter',
+            timeLabel: `${dAgo}d ago`,
+            mins: dAgo * 1440,
+            unread: false
+          };
+        });
+
+        // Sort strictly newest -> oldest (ops at top, rare multi-day-spaced sales naturally lower)
+        return [...opsFeed, ...salesFeed].sort((a, b) => a.mins - b.mins);
+      }
+
       // Dynamic Secondary Views (synced to DATA[currentMonth])
       function buildAltPage(view) {
         const d = DATA[currentMonth];
@@ -3376,22 +3794,57 @@
                 </table>
               </div>`
           },
-          reports: {
-            title: 'Reports',
-            html: `
-              <div class="page-toolbar"><div class="toolbar-left"><h1 class="toolbar-title">Financial Reports</h1><p class="toolbar-sub">Generated revenue statements and forecasts</p></div></div>
-              <div class="card table-scroll">
-                <table class="data-table">
-                  <thead><tr><th>Report</th><th>Period</th><th>Updated</th><th>Status</th><th class="num">Amount</th></tr></thead>
-                  <tbody>
-                    <tr><td><strong>Praxis Alpha Performance</strong></td><td>December 2026</td><td>Dec 28, 2026</td><td><span class="status-inline"><span class="status-dot"></span>Ready</span></td><td class="num tabular"><strong>$277.43</strong></td></tr>
-                    <tr><td><strong>All-Category Revenue Rollup</strong></td><td>December 2026</td><td>Dec 28, 2026</td><td><span class="status-inline"><span class="status-dot"></span>Ready</span></td><td class="num tabular"><strong>$569.48</strong></td></tr>
-                    <tr><td><strong>November Closed Statement</strong></td><td>November 2026</td><td>Dec 1, 2026</td><td><span class="tier-badge">Archived</span></td><td class="num tabular"><strong>$498.20</strong></td></tr>
-                    <tr><td><strong>January Forecast Brief</strong></td><td>January 2027</td><td>Dec 28, 2026</td><td><span class="beta-tag">BETA</span></td><td class="num tabular"><strong>$391.04</strong></td></tr>
-                  </tbody>
-                </table>
-              </div>`
-          },
+          reports: (() => {
+            const maxRev = Math.max(...HISTORY_MONTHS.map((k) => DATA[k].totalEarnings));
+            const total7m = HISTORY_MONTHS.reduce((acc, k) => acc + DATA[k].totalEarnings, 0);
+            const total7mUnits = HISTORY_MONTHS.reduce((acc, k) => acc + sum(DATA[k].series.starter) + sum(DATA[k].series.pro) + sum(DATA[k].series.medium), 0);
+            const barCols = HISTORY_MONTHS.map((k) => {
+              const m = DATA[k];
+              const pct = Math.max(18, Math.round((m.totalEarnings / maxRev) * 100));
+              const isCur = k === currentMonth;
+              return `<div style="flex:1;min-width:34px;display:flex;flex-direction:column;align-items:center;gap:6px;">
+                <span class="tabular" style="font-size:10.5px;font-weight:${isCur ? '700' : '500'};color:${isCur ? '#153128' : '#6d7671'}">$${Math.round(m.totalEarnings)}</span>
+                <div style="width:100%;height:110px;display:flex;align-items:flex-end;justify-content:center;">
+                  <div style="width:72%;max-width:44px;height:${pct}%;border-radius:6px 6px 3px 3px;background:${isCur ? '#1b3e33' : (k === 'dec' ? '#6b7b47' : '#cfd6ce')};transition:height 0.3s ease;" title="${escapeHtml(m.label)}: $${fmtMoney(m.totalEarnings)}"></div>
+                </div>
+                <span style="font-size:11px;font-weight:${isCur ? '700' : '500'};color:${isCur ? '#141715' : '#727b76'}">${m.short.slice(0, 3)}</span>
+              </div>`;
+            }).join('');
+
+            const reportRows = [...HISTORY_MONTHS.slice().reverse(), 'jan'].map((k) => {
+              const m = DATA[k];
+              const units = sum(m.series.starter) + sum(m.series.pro) + sum(m.series.medium);
+              const badge = k === 'jan'
+                ? '<span class="beta-tag">BETA</span>'
+                : (k === 'dec' ? '<span class="status-inline"><span class="status-dot"></span>Current</span>' : '<span class="tier-badge">Closed</span>');
+              return `<tr>
+                <td><strong>${escapeHtml(m.label)} Statement</strong></td>
+                <td class="num tabular">${units}</td>
+                <td class="num tabular">${m.totalCustomers.toLocaleString()}</td>
+                <td>${badge}</td>
+                <td class="num tabular"><strong>$${fmtMoney(m.totalEarnings)}</strong></td>
+              </tr>`;
+            }).join('');
+
+            return {
+              title: 'Reports',
+              html: `
+                <div class="page-toolbar"><div class="toolbar-left"><h1 class="toolbar-title">Financial Reports</h1><p class="toolbar-sub">Complete 7-month history (Jun–Dec 2026) &middot; Total $${fmtMoney(total7m)} across ${total7mUnits.toLocaleString()} units</p></div></div>
+                <div class="card" style="padding:18px 20px;">
+                  <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:14px;flex-wrap:wrap;">
+                    <span class="card-title">7-Month Revenue Trend</span>
+                    <span class="card-subtitle tabular">Jun–Dec 2026 &middot; +${(((DATA.dec.totalEarnings - DATA.jun.totalEarnings) / DATA.jun.totalEarnings) * 100).toFixed(1)}% growth</span>
+                  </div>
+                  <div style="display:flex;align-items:flex-end;gap:10px;overflow-x:auto;padding-bottom:4px;">${barCols}</div>
+                </div>
+                <div class="card table-scroll">
+                  <table class="data-table">
+                    <thead><tr><th>Statement</th><th class="num">Units</th><th class="num">Customers</th><th>Status</th><th class="num">Revenue</th></tr></thead>
+                    <tbody>${reportRows}</tbody>
+                  </table>
+                </div>`
+            };
+          })(),
           database: {
             title: 'Database',
             html: `
@@ -3448,21 +3901,60 @@
                 </div>`
             };
           })(),
-          notifications: {
-            title: 'Notifications',
-            html: `
-              <div class="page-toolbar"><div class="toolbar-left"><h1 class="toolbar-title">Notifications</h1><p class="toolbar-sub">System alerts &amp; snapshots for ${escapeHtml(d.label)}</p></div></div>
-              <div class="card table-scroll">
-                <table class="data-table">
-                  <thead><tr><th>Event</th><th>Window</th><th>Category</th></tr></thead>
-                  <tbody>
-                    <tr><td>${escapeHtml(d.label)} revenue reached <strong>$${fmtMoney(d.totalEarnings)}</strong> (${fmtDelta(d.totalEarnings, d.prevEarnings)} vs ${escapeHtml(d.prevShort)})</td><td>${escapeHtml(d.range)}</td><td><span class="tier-badge alpha">Revenue</span></td></tr>
-                    <tr><td><strong>${peakTierName}</strong> tier hit peak weekly volume (${peakTierVal} units)</td><td>${escapeHtml(peakTierWk)}</td><td><span class="tier-badge starter">Sales</span></td></tr>
-                    <tr><td>${escapeHtml(d.nextShort)} recorded at <strong>$${fmtMoney(d.nextVal)}</strong></td><td>${escapeHtml(d.nextDesc)}</td><td><span class="beta-tag">${escapeHtml(d.nextTag)}</span></td></tr>
-                  </tbody>
-                </table>
-              </div>`
-          },
+          notifications: (() => {
+            const items = buildNotificationsList(d, peakTierName, peakTierVal, peakTierWk);
+            const unreadCount = notifAllRead ? 0 : items.filter((it) => it.unread).length;
+            const visibleItems = notifFilter === 'all' ? items : items.filter((it) => it.key === notifFilter);
+            syncNotifBadges(notifAllRead ? 0 : items.length);
+
+            const countByKey = (k) => k === 'all' ? items.length : items.filter((it) => it.key === k).length;
+            const chips = [
+              { k: 'all', label: 'All' },
+              { k: 'team', label: 'Team' },
+              { k: 'update', label: 'Updates' },
+              { k: 'issue', label: 'Issues' },
+              { k: 'system', label: 'System' },
+              { k: 'sales', label: 'Sales' }
+            ].map((c) => `<button type="button" class="notif-chip${notifFilter === c.k ? ' active' : ''}" data-notif-filter="${c.k}">${c.label} (${countByKey(c.k)})</button>`).join('');
+
+            const rowsHtml = visibleItems.map((it) => `
+              <tr>
+                <td>
+                  <div class="notif-event-cell">
+                    <span class="notif-unread-dot${it.unread ? '' : ' read'}" aria-hidden="true"></span>
+                    <div>${it.html}<span class="notif-sub">${it.sub}</span></div>
+                  </div>
+                </td>
+                <td><span class="notif-time${it.mins <= 20 ? ' fresh' : ''}">${escapeHtml(it.timeLabel)}</span></td>
+                <td><span class="${it.badgeClass}">${escapeHtml(it.cat)}</span></td>
+              </tr>`).join('');
+
+            return {
+              title: 'Notifications',
+              html: `
+                <div class="page-toolbar">
+                  <div class="toolbar-left">
+                    <h1 class="toolbar-title">Notifications</h1>
+                    <p class="toolbar-sub">${items.length} items &middot; ${unreadCount > 0 ? `${unreadCount} unread` : 'All caught up'} &middot; Refreshes every 1 min &middot; ${escapeHtml(d.label)}</p>
+                  </div>
+                  <div class="toolbar-controls">
+                    <button type="button" class="control-btn" id="notifRefreshBtn">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+                      <span>Refresh</span>
+                    </button>
+                  </div>
+                </div>
+                <div class="notif-toolbar-row">
+                  <div class="notif-filters" role="tablist" aria-label="Filter notifications">${chips}</div>
+                </div>
+                <div class="card table-scroll">
+                  <table class="data-table">
+                    <thead><tr><th>Activity &amp; Updates</th><th>Time</th><th>Category</th></tr></thead>
+                    <tbody>${rowsHtml}</tbody>
+                  </table>
+                </div>`
+            };
+          })(),
           settings: {
             title: 'Settings',
             html: `
@@ -3562,18 +4054,48 @@
         }).observe(stageEl);
       }
 
-      // Live-refresh Team member presence whenever a new 5-minute window starts
+      // Interactive controls inside Notifications view (category filters + manual refresh)
+      altView.addEventListener('click', (e) => {
+        const filterBtn = e.target.closest('[data-notif-filter]');
+        if (filterBtn) {
+          notifFilter = filterBtn.dataset.notifFilter;
+          const page = buildAltPage('notifications');
+          if (page) altView.innerHTML = page.html;
+          return;
+        }
+        if (e.target.closest('#notifRefreshBtn')) {
+          notifAllRead = true;
+          notifShuffleOffset += 1;
+          syncNotifBadges(0);
+          const page = buildAltPage('notifications');
+          if (page) altView.innerHTML = page.html;
+          toast('Notifications refreshed — badge cleared');
+        }
+      });
+
+      // Live-refresh Team presence (every 5 min) and Notifications (every 1 min)
       setInterval(() => {
         if (appShell.hidden) return;
-        const currentBucket = Math.floor(Date.now() / TEAM_PRESENCE_INTERVAL_MS);
-        if (currentBucket !== lastPresenceBucket) {
-          lastPresenceBucket = currentBucket;
+        const now = Date.now();
+        const currentPresenceBucket = Math.floor(now / TEAM_PRESENCE_INTERVAL_MS);
+        const currentNotifBucket = Math.floor(now / NOTIF_INTERVAL_MS);
+
+        if (currentPresenceBucket !== lastPresenceBucket) {
+          lastPresenceBucket = currentPresenceBucket;
           if (activeView === 'team') {
             const page = buildAltPage('team');
             if (page) altView.innerHTML = page.html;
           }
         }
-      }, 30000);
+
+        if (currentNotifBucket !== lastNotifBucket) {
+          lastNotifBucket = currentNotifBucket;
+          if (activeView === 'notifications') {
+            const page = buildAltPage('notifications');
+            if (page) altView.innerHTML = page.html;
+          }
+        }
+      }, 15000);
 
       // Boot: restore session if authenticated, otherwise show Login Gate
       if (isAuthenticated()) {
@@ -3585,4 +4107,3 @@
   </script>
 </body>
 </html>
-
