@@ -1357,25 +1357,43 @@
       background: #8c9490;
     }
 
-    /* Notifications Controls */
-    .notif-toolbar-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
+    .status-inline.pending {
+      color: #8a5f17;
     }
 
-    .notif-filters {
+    .status-inline.pending .status-dot {
+      background: #c48a2c;
+    }
+
+    .status-inline.refunded {
+      color: #4f5954;
+    }
+
+    .status-inline.refunded .status-dot {
+      background: #707974;
+    }
+
+    .status-inline.failed {
+      color: #9b2c2c;
+    }
+
+    .status-inline.failed .status-dot {
+      background: #c53030;
+    }
+
+    /* Notification Center & Filter Pills */
+    .filter-pills {
       display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .filter-pill {
+      display: inline-flex;
       align-items: center;
       gap: 6px;
-      flex-wrap: wrap;
-    }
-
-    .notif-chip {
-      height: 30px;
-      padding: 0 11px;
+      padding: 5px 11px;
       border-radius: var(--radius-pill);
       border: 1px solid var(--border-hairline);
       background: var(--bg-surface);
@@ -1383,59 +1401,215 @@
       font-size: 12px;
       font-weight: 500;
       cursor: pointer;
-      transition: background 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
     }
 
-    .notif-chip:hover {
+    .filter-pill:hover {
       background: var(--bg-subtle);
       border-color: var(--border-strong);
     }
 
-    .notif-chip.active {
+    .filter-pill.active {
       background: var(--forest-800);
       border-color: var(--forest-800);
       color: #ffffff;
-      font-weight: 600;
     }
 
-    .notif-event-cell {
+    .pill-count {
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: var(--bg-subtle);
+      color: var(--text-muted);
+    }
+
+    .filter-pill.active .pill-count {
+      background: rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+    }
+
+    .notif-list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .notif-item {
       display: flex;
       align-items: flex-start;
-      gap: 9px;
-      line-height: 1.4;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 14px 18px;
+      border-bottom: 1px solid #f0f2ef;
+      transition: background 0.15s ease;
     }
 
-    .notif-unread-dot {
+    .notif-item:last-child {
+      border-bottom: none;
+    }
+
+    .notif-item:hover {
+      background: #fafbfa;
+    }
+
+    .notif-item.unread {
+      background: #f4f7f1;
+    }
+
+    .notif-item.unread:hover {
+      background: #eef3ea;
+    }
+
+    .notif-main {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .notif-unread-marker {
       width: 7px;
       height: 7px;
       border-radius: 50%;
       background: var(--olive-500);
-      margin-top: 5px;
+      margin-top: 6px;
       flex-shrink: 0;
     }
 
-    .notif-unread-dot.read {
+    .notif-item:not(.unread) .notif-unread-marker {
       background: transparent;
-      border: 1px solid #d5dbd3;
+      border: 1px solid #d3d8d1;
     }
 
-    .notif-sub {
-      display: block;
-      font-size: 11px;
+    .notif-body {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+    }
+
+    .notif-title-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .notif-title {
+      font-size: 13px;
+      font-weight: 650;
+      color: var(--text-primary);
+    }
+
+    .notif-msg {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      line-height: 1.45;
+    }
+
+    .notif-meta {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 11.5px;
       color: var(--text-muted);
-      margin-top: 1px;
+      margin-top: 2px;
     }
 
-    .notif-time {
-      color: var(--text-muted);
-      font-size: 12px;
-      white-space: nowrap;
-      font-variant-numeric: tabular-nums;
+    .priority-badge {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 1px 6px;
+      border-radius: 4px;
     }
 
-    .notif-time.fresh {
-      color: var(--forest-800);
+    .priority-badge.high {
+      background: #fdecec;
+      color: #9b2c2c;
+    }
+
+    .priority-badge.medium {
+      background: #fef5e7;
+      color: #8a5f17;
+    }
+
+    .priority-badge.low {
+      background: #eef0ed;
+      color: #4f5954;
+    }
+
+    .cat-badge {
+      font-size: 10.5px;
       font-weight: 600;
+      padding: 1px 7px;
+      border-radius: var(--radius-pill);
+      text-transform: capitalize;
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+    }
+
+    .cat-badge.sales { background: var(--forest-tint); color: var(--forest-800); }
+    .cat-badge.team { background: #edf2f7; color: #2b4c7e; }
+    .cat-badge.product { background: var(--olive-tint); color: var(--olive-600); }
+    .cat-badge.system { background: #f1f3f0; color: #444d48; }
+    .cat-badge.customer { background: #eef6f0; color: #1d5c38; }
+    .cat-badge.business { background: #f4f1ea; color: #6e5a2c; }
+    .cat-badge.alerts { background: #fdecec; color: #9b2c2c; }
+
+    .notif-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .btn-xs {
+      height: 28px;
+      padding: 0 9px;
+      border-radius: 6px;
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      font-size: 11.5px;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .btn-xs:hover {
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+    }
+
+    .db-controls {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 12px 16px;
+      border-bottom: 1px solid #f0f2ef;
+      background: #fafbfa;
+    }
+
+    .db-search {
+      height: 34px;
+      padding: 0 11px;
+      border-radius: var(--radius-control);
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-size: 12.5px;
+      min-width: 210px;
+      outline: none;
+    }
+
+    .db-search:focus {
+      border-color: var(--forest-700);
     }
 
     /* Views */
@@ -2203,7 +2377,7 @@
         <button class="nav-btn" data-view="notifications">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
           <span>Notifications</span>
-          <span class="nav-count" id="notifCountBadge">12</span>
+          <span class="nav-count" id="sidebarNotifBadge" hidden>0</span>
         </button>
         <button class="nav-btn" data-view="settings">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 .99-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.01a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51.99H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
@@ -2255,7 +2429,7 @@
 
           <button class="icon-btn" id="notifQuickBtn" aria-label="Notifications">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
-            <span class="notif-dot" id="topNotifDot"></span>
+            <span class="notif-dot" id="topbarNotifDot" hidden></span>
           </button>
 
           <span class="profile-divider" aria-hidden="true"></span>
@@ -2544,8 +2718,9 @@
       // =====================================================================
       const AUTH_CONFIG = {
         userId: '997200',
-        password: '99720@praxishq',
-        storageKey: 'praxis_auth_session_v1'
+        password: '99720shimulr@praxis',
+        storageKey: 'praxis_auth_session_v1',
+        notifStorageKey: 'praxis_notif_read_v1'
       };
 
       const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (ch) => ({
@@ -2556,36 +2731,152 @@
         "'": '&#39;'
       }[ch]));
 
+      const MONTH_ORDER = ['jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
+
       const DATA = {
-        dec: {
-          label: 'December 2026',
-          short: 'Dec 2026',
-          range: 'Dec 1–28, 2026',
-          prevShort: 'Nov',
-          weeks: ['Dec 1–7', 'Dec 8–14', 'Dec 15–21', 'Dec 22–28'],
-          series: {
-            starter: [0, 12, 38, 30],
-            pro: [12, 4, 20, 15],
-            medium: [18, 30, 25, 40]
-          },
-          totalUnitsPrev: 230,
-          totalEarnings: 569.48,
-          prevEarnings: 498.20,
-          alphaEarnings: 277.43,
-          mediumEarnings: 164.25,
-          starterProEarnings: 127.80,
-          nextLabel: 'Forecast (Jan 2027)',
-          nextShort: 'Jan 2027 Forecast',
-          nextTag: 'BETA',
-          nextVal: 391.04,
-          nextDesc: 'Based on Dec 2026 run rate',
-          totalCustomers: 1240,
+        jun: {
+          label: 'June 2026',
+          short: 'Jun 2026',
+          range: 'Jun 1–30, 2026',
+          prevShort: 'May',
+          weeks: ['Jun 1–7', 'Jun 8–14', 'Jun 15–21', 'Jun 22–30'],
+          series: { starter: [5, 9, 14, 16], pro: [6, 7, 10, 9], medium: [10, 14, 18, 17] },
+          totalUnitsPrev: 118,
+          totalEarnings: 318.40,
+          prevEarnings: 286.10,
+          alphaEarnings: 149.20,
+          mediumEarnings: 98.40,
+          starterProEarnings: 70.80,
+          nextLabel: 'Next Month (Jul 2026)',
+          nextShort: 'Jul 2026 Actual',
+          nextTag: 'ACTUAL',
+          nextVal: 294.75,
+          nextDesc: 'Closed period revenue total',
+          totalCustomers: 890,
+          femaleCount: 6,
+          visitors: 5420,
+          conversionRate: 2.5,
+          transactions: [
+            { id: 'TX-2606-01', name: 'Amina Hassan', email: 'a.hassan@kcl.ac.uk · KCL, UK', product: 'Praxis Alpha', tierClass: 'alpha', date: 'Jun 29', amount: '$49.00', status: 'Paid' },
+            { id: 'TX-2606-02', name: 'Benjamin Cole', email: 'b.cole@waterloo.ca · UW, CA', product: 'Medium Tier', tierClass: '', date: 'Jun 21', amount: '$29.00', status: 'Paid' },
+            { id: 'TX-2606-03', name: 'Sofia Rossi', email: 's.rossi@polimi.it · PoliMi, IT', product: 'Starter Plan', tierClass: 'starter', date: 'Jun 14', amount: '$19.00', status: 'Paid' },
+            { id: 'TX-2606-04', name: 'David Kim', email: 'd.kim@kaist.ac.kr · KAIST, KR', product: 'Pro Plan', tierClass: 'alpha', date: 'Jun 08', amount: '$39.00', status: 'Refunded' }
+          ]
+        },
+        jul: {
+          label: 'July 2026',
+          short: 'Jul 2026',
+          range: 'Jul 1–31, 2026',
+          prevShort: 'Jun',
+          weeks: ['Jul 1–7', 'Jul 8–14', 'Jul 15–21', 'Jul 22–31'],
+          series: { starter: [4, 7, 11, 13], pro: [5, 6, 8, 9], medium: [9, 13, 15, 16] },
+          totalUnitsPrev: 135,
+          totalEarnings: 294.75,
+          prevEarnings: 318.40,
+          alphaEarnings: 138.60,
+          mediumEarnings: 90.15,
+          starterProEarnings: 66.00,
+          nextLabel: 'Next Month (Aug 2026)',
+          nextShort: 'Aug 2026 Actual',
+          nextTag: 'ACTUAL',
+          nextVal: 329.60,
+          nextDesc: 'Closed period revenue total',
+          totalCustomers: 912,
+          femaleCount: 6,
+          visitors: 4980,
+          conversionRate: 2.3,
+          transactions: [
+            { id: 'TX-2607-01', name: 'Elena Novak', email: 'e.novak@univie.ac.at · AT', product: 'Praxis Alpha', tierClass: 'alpha', date: 'Jul 28', amount: '$49.00', status: 'Paid' },
+            { id: 'TX-2607-02', name: 'Omar Farooq', email: 'o.farooq@lums.edu.pk · PK', product: 'Starter Plan', tierClass: 'starter', date: 'Jul 19', amount: '$19.00', status: 'Paid' },
+            { id: 'TX-2607-03', name: 'Mia Lind', email: 'm.lind@ku.dk · UCPH, DK', product: 'Medium Tier', tierClass: '', date: 'Jul 12', amount: '$29.00', status: 'Failed' },
+            { id: 'TX-2607-04', name: 'Rohan Patel', email: 'r.patel@iitb.ac.in · IITB, IN', product: 'Pro Plan', tierClass: 'alpha', date: 'Jul 05', amount: '$39.00', status: 'Paid' }
+          ]
+        },
+        aug: {
+          label: 'August 2026',
+          short: 'Aug 2026',
+          range: 'Aug 1–31, 2026',
+          prevShort: 'Jul',
+          weeks: ['Aug 1–7', 'Aug 8–14', 'Aug 15–21', 'Aug 22–31'],
+          series: { starter: [5, 9, 13, 18], pro: [6, 7, 11, 10], medium: [11, 15, 19, 21] },
+          totalUnitsPrev: 116,
+          totalEarnings: 329.60,
+          prevEarnings: 294.75,
+          alphaEarnings: 156.40,
+          mediumEarnings: 99.70,
+          starterProEarnings: 73.50,
+          nextLabel: 'Next Month (Sep 2026)',
+          nextShort: 'Sep 2026 Actual',
+          nextTag: 'ACTUAL',
+          nextVal: 438.90,
+          nextDesc: 'Closed period revenue total',
+          totalCustomers: 968,
           femaleCount: 7,
-          recent: [
-            { name: 'Emily Carter', email: 'e.carter@mit.edu · MIT, USA', product: 'Praxis Alpha', tierClass: 'alpha', date: 'Dec 25', daysAgo: 3, amount: '$49.00' },
-            { name: 'Lucas Meyer', email: 'l.meyer@tum.de · TU Munich, DE', product: 'Medium Plan', tierClass: '', date: 'Dec 21', daysAgo: 7, amount: '$29.00' },
-            { name: 'Priya Nair', email: 'p.nair@utoronto.ca · UofT, CA', product: 'Starter Plan', tierClass: 'starter', date: 'Dec 14', daysAgo: 14, amount: '$19.00' },
-            { name: 'Hannah Davies', email: 'h.davies@ucl.ac.uk · UCL, UK', product: 'Praxis Alpha', tierClass: 'alpha', date: 'Dec 8', daysAgo: 20, amount: '$79.00' }
+          visitors: 5690,
+          conversionRate: 2.6,
+          transactions: [
+            { id: 'TX-2608-01', name: 'Nadia Chowdhury', email: 'n.chowdhury@du.ac.bd · BD', product: 'Praxis Alpha', tierClass: 'alpha', date: 'Aug 30', amount: '$49.00', status: 'Paid' },
+            { id: 'TX-2608-02', name: 'Ethan Wright', email: 'e.wright@ed.ac.uk · UK', product: 'Medium Tier', tierClass: '', date: 'Aug 22', amount: '$29.00', status: 'Paid' },
+            { id: 'TX-2608-03', name: 'Isabella Cruz', email: 'i.cruz@usp.br · USP, BR', product: 'Starter Plan', tierClass: 'starter', date: 'Aug 15', amount: '$19.00', status: 'Pending' },
+            { id: 'TX-2608-04', name: 'Kenji Sato', email: 'k.sato@kyoto-u.ac.jp · JP', product: 'Praxis Alpha', tierClass: 'alpha', date: 'Aug 07', amount: '$49.00', status: 'Paid' }
+          ]
+        },
+        sep: {
+          label: 'September 2026',
+          short: 'Sep 2026',
+          range: 'Sep 1–30, 2026',
+          prevShort: 'Aug',
+          weeks: ['Sep 1–7', 'Sep 8–14', 'Sep 15–21', 'Sep 22–30'],
+          series: { starter: [8, 16, 25, 22], pro: [9, 11, 16, 13], medium: [14, 22, 26, 25] },
+          totalUnitsPrev: 145,
+          totalEarnings: 438.90,
+          prevEarnings: 329.60,
+          alphaEarnings: 211.30,
+          mediumEarnings: 131.10,
+          starterProEarnings: 96.50,
+          nextLabel: 'Next Month (Oct 2026)',
+          nextShort: 'Oct 2026 Actual',
+          nextTag: 'ACTUAL',
+          nextVal: 412.65,
+          nextDesc: 'Closed period revenue total',
+          totalCustomers: 1055,
+          femaleCount: 7,
+          visitors: 7240,
+          conversionRate: 2.9,
+          transactions: [
+            { id: 'TX-2609-01', name: 'Rachel Green', email: 'r.green@columbia.edu · USA', product: 'Praxis Alpha', tierClass: 'alpha', date: 'Sep 29', amount: '$79.00', status: 'Paid' },
+            { id: 'TX-2609-02', name: 'Tarek Rahman', email: 't.rahman@buet.ac.bd · BD', product: 'Medium Tier', tierClass: '', date: 'Sep 20', amount: '$29.00', status: 'Paid' },
+            { id: 'TX-2609-03', name: 'Laura Schmidt', email: 'l.schmidt@lmu.de · DE', product: 'Starter Plan', tierClass: 'starter', date: 'Sep 13', amount: '$19.00', status: 'Paid' },
+            { id: 'TX-2609-04', name: 'Samir Verma', email: 's.verma@iitd.ac.in · IN', product: 'Pro Plan', tierClass: 'alpha', date: 'Sep 04', amount: '$39.00', status: 'Refunded' }
+          ]
+        },
+        oct: {
+          label: 'October 2026',
+          short: 'Oct 2026',
+          range: 'Oct 1–31, 2026',
+          prevShort: 'Sep',
+          weeks: ['Oct 1–7', 'Oct 8–14', 'Oct 15–21', 'Oct 22–31'],
+          series: { starter: [4, 10, 22, 19], pro: [10, 8, 14, 12], medium: [12, 19, 23, 27] },
+          totalUnitsPrev: 207,
+          totalEarnings: 412.65,
+          prevEarnings: 438.90,
+          alphaEarnings: 198.90,
+          mediumEarnings: 121.25,
+          starterProEarnings: 92.50,
+          nextLabel: 'Next Month (Nov 2026)',
+          nextShort: 'Nov 2026 Actual',
+          nextTag: 'ACTUAL',
+          nextVal: 498.20,
+          nextDesc: 'Closed period revenue total',
+          totalCustomers: 1100,
+          femaleCount: 7,
+          visitors: 6810,
+          conversionRate: 2.7,
+          transactions: [
+            { id: 'TX-2610-01', name: 'Yuki Tanaka', email: 'y.tanaka@u-tokyo.ac.jp · JP', product: 'Praxis Alpha', tierClass: 'alpha', date: 'Oct 30', amount: '$49.00', status: 'Paid' },
+            { id: 'TX-2610-02', name: 'Claire Laurent', email: 'c.laurent@psl.eu · PSL, FR', product: 'Medium Tier', tierClass: '', date: 'Oct 26', amount: '$29.00', status: 'Paid' },
+            { id: 'TX-2610-03', name: 'Noah Byrne', email: 'n.byrne@tcd.ie · Trinity, IE', product: 'Starter Plan', tierClass: 'starter', date: 'Oct 22', amount: '$19.00', status: 'Failed' },
+            { id: 'TX-2610-04', name: 'Ananya Rao', email: 'a.rao@stanford.edu · USA', product: 'Praxis Alpha', tierClass: 'alpha', date: 'Oct 18', amount: '$49.00', status: 'Paid' }
           ]
         },
         nov: {
@@ -2594,11 +2885,7 @@
           range: 'Nov 1–30, 2026',
           prevShort: 'Oct',
           weeks: ['Nov 1–7', 'Nov 8–14', 'Nov 15–21', 'Nov 22–30'],
-          series: {
-            starter: [6, 15, 29, 26],
-            pro: [8, 12, 16, 19],
-            medium: [14, 24, 28, 33]
-          },
+          series: { starter: [6, 15, 29, 26], pro: [8, 12, 16, 19], medium: [14, 24, 28, 33] },
           totalUnitsPrev: 180,
           totalEarnings: 498.20,
           prevEarnings: 412.65,
@@ -2612,166 +2899,45 @@
           nextDesc: 'Recorded through Dec 28',
           totalCustomers: 1180,
           femaleCount: 6,
-          recent: [
-            { name: 'Sophia Lindholm', email: 's.lindholm@kth.se · KTH, SE', product: 'Praxis Alpha', tierClass: 'alpha', date: 'Nov 27', daysAgo: 3, amount: '$49.00' },
-            { name: 'Daniel Park', email: 'd.park@nus.edu.sg · NUS, SG', product: 'Medium Plan', tierClass: '', date: 'Nov 23', daysAgo: 7, amount: '$29.00' },
-            { name: 'Chloe Martin', email: 'c.martin@unimelb.edu.au · AU', product: 'Starter Plan', tierClass: 'starter', date: 'Nov 17', daysAgo: 13, amount: '$19.00' },
-            { name: 'Mateo Silva', email: 'm.silva@tudelft.nl · Delft, NL', product: 'Praxis Alpha', tierClass: 'alpha', date: 'Nov 10', daysAgo: 20, amount: '$49.00' }
+          visitors: 8120,
+          conversionRate: 3.1,
+          transactions: [
+            { id: 'TX-2611-01', name: 'Sophia Lindholm', email: 's.lindholm@kth.se · KTH, SE', product: 'Praxis Alpha', tierClass: 'alpha', date: 'Nov 29', amount: '$49.00', status: 'Paid' },
+            { id: 'TX-2611-02', name: 'Daniel Park', email: 'd.park@nus.edu.sg · NUS, SG', product: 'Medium Tier', tierClass: '', date: 'Nov 27', amount: '$29.00', status: 'Paid' },
+            { id: 'TX-2611-03', name: 'Chloe Martin', email: 'c.martin@unimelb.edu.au · AU', product: 'Starter Plan', tierClass: 'starter', date: 'Nov 24', amount: '$19.00', status: 'Paid' },
+            { id: 'TX-2611-04', name: 'Mateo Silva', email: 'm.silva@tudelft.nl · Delft, NL', product: 'Praxis Alpha', tierClass: 'alpha', date: 'Nov 20', amount: '$49.00', status: 'Pending' }
           ]
         },
-        oct: {
-          label: 'October 2026',
-          short: 'Oct 2026',
-          range: 'Oct 1–31, 2026',
-          prevShort: 'Sep',
-          weeks: ['Oct 1–7', 'Oct 8–14', 'Oct 15–21', 'Oct 22–31'],
-          series: {
-            starter: [4, 10, 22, 19],
-            pro: [10, 8, 14, 12],
-            medium: [12, 19, 23, 27]
-          },
-          totalUnitsPrev: 162,
-          totalEarnings: 412.65,
-          prevEarnings: 389.10,
-          alphaEarnings: 198.90,
-          mediumEarnings: 121.25,
-          starterProEarnings: 92.50,
-          nextLabel: 'Next Month (Nov 2026)',
-          nextShort: 'Nov 2026 Actual',
-          nextTag: 'ACTUAL',
-          nextVal: 498.20,
-          nextDesc: 'Closed period revenue total',
-          totalCustomers: 1100,
+        dec: {
+          label: 'December 2026',
+          short: 'Dec 2026',
+          range: 'Dec 1–28, 2026',
+          prevShort: 'Nov',
+          weeks: ['Dec 1–7', 'Dec 8–14', 'Dec 15–21', 'Dec 22–28'],
+          series: { starter: [0, 12, 38, 30], pro: [12, 4, 20, 15], medium: [18, 30, 25, 40] },
+          totalUnitsPrev: 230,
+          totalEarnings: 569.48,
+          prevEarnings: 498.20,
+          alphaEarnings: 277.43,
+          mediumEarnings: 164.25,
+          starterProEarnings: 127.80,
+          nextLabel: 'Forecast (Jan 2027)',
+          nextShort: 'Jan 2027 Forecast',
+          nextTag: 'BETA',
+          nextVal: 391.04,
+          nextDesc: 'Based on Dec 2026 run rate',
+          totalCustomers: 1240,
           femaleCount: 7,
-          recent: [
-            { name: 'Yuki Tanaka', email: 'y.tanaka@u-tokyo.ac.jp · JP', product: 'Praxis Alpha', tierClass: 'alpha', date: 'Oct 28', daysAgo: 3, amount: '$49.00' },
-            { name: 'Claire Laurent', email: 'c.laurent@psl.eu · PSL, FR', product: 'Medium Plan', tierClass: '', date: 'Oct 23', daysAgo: 8, amount: '$29.00' },
-            { name: 'Noah Byrne', email: 'n.byrne@tcd.ie · Trinity, IE', product: 'Starter Plan', tierClass: 'starter', date: 'Oct 16', daysAgo: 15, amount: '$19.00' },
-            { name: 'Ananya Rao', email: 'a.rao@stanford.edu · USA', product: 'Praxis Alpha', tierClass: 'alpha', date: 'Oct 11', daysAgo: 20, amount: '$49.00' }
-          ]
-        },
-        sep: {
-          label: 'September 2026',
-          short: 'Sep 2026',
-          range: 'Sep 1–30, 2026',
-          prevShort: 'Aug',
-          weeks: ['Sep 1–7', 'Sep 8–14', 'Sep 15–21', 'Sep 22–30'],
-          series: {
-            starter: [5, 9, 18, 17],
-            pro: [7, 8, 13, 12],
-            medium: [12, 16, 21, 24]
-          },
-          totalUnitsPrev: 148,
-          totalEarnings: 389.10,
-          prevEarnings: 356.40,
-          alphaEarnings: 188.60,
-          mediumEarnings: 112.90,
-          starterProEarnings: 87.60,
-          nextLabel: 'Next Month (Oct 2026)',
-          nextShort: 'Oct 2026 Actual',
-          nextTag: 'ACTUAL',
-          nextVal: 412.65,
-          nextDesc: 'Closed period revenue total',
-          totalCustomers: 1020,
-          femaleCount: 6,
-          recent: [
-            { name: 'Emma Johansson', email: 'e.johansson@lu.se · Lund, SE', product: 'Praxis Alpha', tierClass: 'alpha', date: 'Sep 26', daysAgo: 4, amount: '$49.00' },
-            { name: 'Ethan Wright', email: 'e.wright@ed.ac.uk · Edinburgh, UK', product: 'Medium Plan', tierClass: '', date: 'Sep 21', daysAgo: 9, amount: '$29.00' },
-            { name: 'Mei-Ling Zhou', email: 'm.zhou@ntu.edu.sg · NTU, SG', product: 'Starter Plan', tierClass: 'starter', date: 'Sep 15', daysAgo: 15, amount: '$19.00' },
-            { name: 'Sofia Rossi', email: 's.rossi@polimi.it · PoliMi, IT', product: 'Praxis Alpha', tierClass: 'alpha', date: 'Sep 9', daysAgo: 21, amount: '$49.00' }
-          ]
-        },
-        aug: {
-          label: 'August 2026',
-          short: 'Aug 2026',
-          range: 'Aug 1–31, 2026',
-          prevShort: 'Jul',
-          weeks: ['Aug 1–7', 'Aug 8–14', 'Aug 15–21', 'Aug 22–31'],
-          series: {
-            starter: [4, 10, 14, 15],
-            pro: [6, 9, 11, 10],
-            medium: [11, 15, 20, 23]
-          },
-          totalUnitsPrev: 134,
-          totalEarnings: 356.40,
-          prevEarnings: 318.90,
-          alphaEarnings: 171.20,
-          mediumEarnings: 104.70,
-          starterProEarnings: 80.50,
-          nextLabel: 'Next Month (Sep 2026)',
-          nextShort: 'Sep 2026 Actual',
-          nextTag: 'ACTUAL',
-          nextVal: 389.10,
-          nextDesc: 'Closed period revenue total',
-          totalCustomers: 940,
-          femaleCount: 7,
-          recent: [
-            { name: 'Zoe Campbell', email: 'z.campbell@mcgill.ca · McGill, CA', product: 'Praxis Alpha', tierClass: 'alpha', date: 'Aug 27', daysAgo: 4, amount: '$49.00' },
-            { name: 'Jonas Berg', email: 'j.berg@rwth-aachen.de · DE', product: 'Medium Plan', tierClass: '', date: 'Aug 21', daysAgo: 10, amount: '$29.00' },
-            { name: 'Hana Sato', email: 'h.sato@kyoto-u.ac.jp · JP', product: 'Starter Plan', tierClass: 'starter', date: 'Aug 16', daysAgo: 15, amount: '$19.00' },
-            { name: 'Ava Patel', email: 'a.patel@nyu.edu · NYU, USA', product: 'Praxis Alpha', tierClass: 'alpha', date: 'Aug 10', daysAgo: 21, amount: '$49.00' }
-          ]
-        },
-        jul: {
-          label: 'July 2026',
-          short: 'Jul 2026',
-          range: 'Jul 1–31, 2026',
-          prevShort: 'Jun',
-          weeks: ['Jul 1–7', 'Jul 8–14', 'Jul 15–21', 'Jul 22–31'],
-          series: {
-            starter: [3, 8, 13, 14],
-            pro: [5, 7, 10, 9],
-            medium: [10, 14, 19, 22]
-          },
-          totalUnitsPrev: 118,
-          totalEarnings: 318.90,
-          prevEarnings: 284.50,
-          alphaEarnings: 152.40,
-          mediumEarnings: 93.80,
-          starterProEarnings: 72.70,
-          nextLabel: 'Next Month (Aug 2026)',
-          nextShort: 'Aug 2026 Actual',
-          nextTag: 'ACTUAL',
-          nextVal: 356.40,
-          nextDesc: 'Closed period revenue total',
-          totalCustomers: 870,
-          femaleCount: 6,
-          recent: [
-            { name: 'Freya Hansen', email: 'f.hansen@ku.dk · UCPH, DK', product: 'Praxis Alpha', tierClass: 'alpha', date: 'Jul 28', daysAgo: 3, amount: '$49.00' },
-            { name: 'Jack Wilson', email: 'j.wilson@usyd.edu.au · AU', product: 'Medium Plan', tierClass: '', date: 'Jul 22', daysAgo: 9, amount: '$29.00' },
-            { name: 'Min-Seo Lee', email: 'm.lee@kaist.ac.kr · KAIST, KR', product: 'Starter Plan', tierClass: 'starter', date: 'Jul 15', daysAgo: 16, amount: '$19.00' },
-            { name: 'Elena Novak', email: 'e.novak@uva.nl · UvA, NL', product: 'Praxis Alpha', tierClass: 'alpha', date: 'Jul 8', daysAgo: 23, amount: '$49.00' }
-          ]
-        },
-        jun: {
-          label: 'June 2026',
-          short: 'Jun 2026',
-          range: 'Jun 1–30, 2026',
-          prevShort: 'May',
-          weeks: ['Jun 1–7', 'Jun 8–14', 'Jun 15–21', 'Jun 22–30'],
-          series: {
-            starter: [2, 7, 11, 12],
-            pro: [4, 6, 9, 8],
-            medium: [9, 13, 17, 20]
-          },
-          totalUnitsPrev: 106,
-          totalEarnings: 284.50,
-          prevEarnings: 258.00,
-          alphaEarnings: 135.80,
-          mediumEarnings: 84.20,
-          starterProEarnings: 64.50,
-          nextLabel: 'Next Month (Jul 2026)',
-          nextShort: 'Jul 2026 Actual',
-          nextTag: 'ACTUAL',
-          nextVal: 318.90,
-          nextDesc: 'Closed period revenue total',
-          totalCustomers: 810,
-          femaleCount: 7,
-          recent: [
-            { name: 'Charlotte Green', email: 'c.green@cam.ac.uk · UK', product: 'Praxis Alpha', tierClass: 'alpha', date: 'Jun 26', daysAgo: 4, amount: '$49.00' },
-            { name: 'Lukas Hoffmann', email: 'l.hoffmann@lmu.de · LMU, DE', product: 'Medium Plan', tierClass: '', date: 'Jun 19', daysAgo: 11, amount: '$29.00' },
-            { name: 'Riya Sharma', email: 'r.sharma@waterloo.ca · CA', product: 'Starter Plan', tierClass: 'starter', date: 'Jun 13', daysAgo: 17, amount: '$19.00' },
-            { name: 'Maya Chen', email: 'm.chen@ucla.edu · UCLA, USA', product: 'Praxis Alpha', tierClass: 'alpha', date: 'Jun 6', daysAgo: 24, amount: '$49.00' }
+          visitors: 9480,
+          conversionRate: 3.4,
+          transactions: [
+            { id: 'TX-2612-07', name: 'Emily Carter', email: 'e.carter@mit.edu · MIT, USA', product: 'Praxis Alpha', tierClass: 'alpha', date: 'Dec 28', amount: '$49.00', status: 'Paid' },
+            { id: 'TX-2612-06', name: 'Lucas Meyer', email: 'l.meyer@tum.de · TU Munich, DE', product: 'Medium Tier', tierClass: '', date: 'Dec 24', amount: '$29.00', status: 'Paid' },
+            { id: 'TX-2612-05', name: 'Priya Nair', email: 'p.nair@utoronto.ca · UofT, CA', product: 'Starter Plan', tierClass: 'starter', date: 'Dec 21', amount: '$19.00', status: 'Paid' },
+            { id: 'TX-2612-04', name: 'Hannah Davies', email: 'h.davies@ucl.ac.uk · UCL, UK', product: 'Praxis Alpha', tierClass: 'alpha', date: 'Dec 16', amount: '$79.00', status: 'Paid' },
+            { id: 'TX-2612-03', name: 'Marco Conti', email: 'm.conti@unibo.it · Bologna, IT', product: 'Pro Plan', tierClass: 'alpha', date: 'Dec 11', amount: '$39.00', status: 'Failed' },
+            { id: 'TX-2612-02', name: 'Farah Ahmed', email: 'f.ahmed@bracu.ac.bd · BD', product: 'Medium Tier', tierClass: '', date: 'Dec 04', amount: '$29.00', status: 'Paid' },
+            { id: 'TX-2612-01', name: 'Jonas Berg', email: 'j.berg@uu.se · Uppsala, SE', product: 'Starter Plan', tierClass: 'starter', date: 'Dec 01', amount: '$19.00', status: 'Pending' }
           ]
         },
         jan: {
@@ -2780,11 +2946,7 @@
           range: 'Jan 1–31, 2027 · Projected',
           prevShort: 'Dec',
           weeks: ['Jan 1–7', 'Jan 8–14', 'Jan 15–21', 'Jan 22–31'],
-          series: {
-            starter: [8, 20, 35, 39],
-            pro: [14, 10, 24, 22],
-            medium: [21, 28, 31, 38]
-          },
+          series: { starter: [8, 20, 35, 39], pro: [14, 10, 24, 22], medium: [21, 28, 31, 38] },
           totalUnitsPrev: 244,
           totalEarnings: 642.10,
           prevEarnings: 569.48,
@@ -2798,16 +2960,105 @@
           nextDesc: 'Early Q1 2027 estimate',
           totalCustomers: 1310,
           femaleCount: 8,
-          recent: [
-            { name: 'Olivia Bennett', email: 'o.bennett@ox.ac.uk · Oxford, UK', product: 'Praxis Alpha', tierClass: 'alpha', date: 'Jan 3', daysAgo: 3, amount: '$49.00' },
-            { name: 'Grace Kim', email: 'g.kim@snu.ac.kr · SNU, KR', product: 'Starter Plan', tierClass: 'starter', date: 'Jan 9', daysAgo: 7, amount: '$19.00' },
-            { name: 'Liam O\'Connor', email: 'l.oconnor@ubc.ca · UBC, CA', product: 'Medium Plan', tierClass: '', date: 'Jan 16', daysAgo: 14, amount: '$29.00' },
-            { name: 'Mia Weber', email: 'm.weber@ethz.ch · ETH, CH', product: 'Praxis Alpha', tierClass: 'alpha', date: 'Jan 24', daysAgo: 21, amount: '$79.00' }
+          visitors: 10200,
+          conversionRate: 3.5,
+          transactions: [
+            { id: 'TX-2701-01', name: 'Olivia Bennett', email: 'o.bennett@ox.ac.uk · Oxford, UK', product: 'Praxis Alpha', tierClass: 'alpha', date: 'Jan 03', amount: '$49.00', status: 'Scheduled' },
+            { id: 'TX-2701-02', name: 'Grace Kim', email: 'g.kim@snu.ac.kr · SNU, KR', product: 'Starter Plan', tierClass: 'starter', date: 'Jan 08', amount: '$19.00', status: 'Scheduled' },
+            { id: 'TX-2701-03', name: 'Liam O\'Connor', email: 'l.oconnor@ubc.ca · UBC, CA', product: 'Medium Tier', tierClass: '', date: 'Jan 15', amount: '$29.00', status: 'Scheduled' },
+            { id: 'TX-2701-04', name: 'Mia Weber', email: 'm.weber@ethz.ch · ETH, CH', product: 'Praxis Alpha', tierClass: 'alpha', date: 'Jan 22', amount: '$79.00', status: 'Scheduled' }
           ]
         }
       };
 
-      const HISTORY_MONTHS = ['jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
+      // Synchronized Notifications (Irregular 3-7 day sales intervals linked to real txIds + diverse SaaS events)
+      const NOTIFICATIONS = [
+        { id: 'N-101', category: 'sales', priority: 'low', title: 'New Praxis Alpha order', message: 'Emily Carter (MIT) completed a $49.00 purchase of Praxis Alpha.', date: 'Dec 28, 2026', timestamp: '2 hours ago', txId: 'TX-2612-07' },
+        { id: 'N-102', category: 'business', priority: 'medium', title: 'December Q4 revenue milestone', message: 'Monthly revenue reached $569.48 (+14.3% vs November) across 244 sold units.', date: 'Dec 28, 2026', timestamp: '5 hours ago' },
+        { id: 'N-103', category: 'system', priority: 'low', title: 'Automated backup completed', message: 'Nightly database snapshot and ledger reconciliation finished with zero errors.', date: 'Dec 27, 2026', timestamp: 'Yesterday' },
+        { id: 'N-104', category: 'team', priority: 'low', title: 'Kartik updated Q1 forecast model', message: 'January 2027 BETA projection was revised to $391.04 using updated run-rate weights.', date: 'Dec 26, 2026', timestamp: '2 days ago' },
+        { id: 'N-105', category: 'sales', priority: 'low', title: 'Medium Tier subscription renewed', message: 'Lucas Meyer (TU Munich) renewed Medium Tier for $29.00.', date: 'Dec 24, 2026', timestamp: '4 days ago', txId: 'TX-2612-06' },
+        { id: 'N-106', category: 'product', priority: 'medium', title: 'Praxis Alpha v2.4 files revised', message: 'Updated onboarding PDF guides and revised tier comparison copy are now live.', date: 'Dec 22, 2026', timestamp: '6 days ago' },
+        { id: 'N-107', category: 'sales', priority: 'low', title: 'Starter Plan order confirmed', message: 'Priya Nair (UofT) purchased Starter Plan ($19.00) via student checkout.', date: 'Dec 21, 2026', timestamp: '7 days ago', txId: 'TX-2612-05' },
+        { id: 'N-108', category: 'customer', priority: 'low', title: 'New student cohort feedback', message: '14 female students submitted positive onboarding ratings (4.8/5 avg).', date: 'Dec 18, 2026', timestamp: '10 days ago' },
+        { id: 'N-109', category: 'sales', priority: 'medium', title: 'High-value Alpha bundle order', message: 'Hannah Davies (UCL) completed a $79.00 Praxis Alpha order.', date: 'Dec 16, 2026', timestamp: '12 days ago', txId: 'TX-2612-04' },
+        { id: 'N-110', category: 'alerts', priority: 'high', title: 'Failed payment attempt detected', message: 'Card authorization declined for Marco Conti ($39.00, Pro Plan). Retry queued.', date: 'Dec 11, 2026', timestamp: '17 days ago', txId: 'TX-2612-03' },
+        { id: 'N-111', category: 'system', priority: 'medium', title: 'Scheduled maintenance resolved', message: 'Brief API latency spike (4 min) resolved after cache optimization.', date: 'Dec 09, 2026', timestamp: '19 days ago' },
+        { id: 'N-112', category: 'team', priority: 'low', title: 'Austin updated fulfillment permissions', message: 'Store Operations role updated to allow CSV ledger exports.', date: 'Dec 06, 2026', timestamp: '22 days ago' },
+        { id: 'N-113', category: 'sales', priority: 'low', title: 'Medium Tier purchase recorded', message: 'Farah Ahmed (BRACU) completed a $29.00 Medium Tier purchase.', date: 'Dec 04, 2026', timestamp: '24 days ago', txId: 'TX-2612-02' },
+        { id: 'N-114', category: 'customer', priority: 'low', title: 'Pending bank transfer logged', message: 'Jonas Berg ($19.00, Starter Plan) order is awaiting settlement confirmation.', date: 'Dec 01, 2026', timestamp: '27 days ago', txId: 'TX-2612-01' }
+      ];
+
+      // Persistent read/unread state in localStorage
+      let notifFilter = 'all';
+      let dbSearchQuery = '';
+      let dbStatusFilter = 'All';
+
+      function loadReadNotifIds() {
+        try {
+          const raw = localStorage.getItem(AUTH_CONFIG.notifStorageKey);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed)) return new Set(parsed);
+          }
+        } catch (_) {}
+        // First visit defaults: mark older notifications as read so 5 recent stay unread
+        const initialRead = NOTIFICATIONS.slice(5).map((n) => n.id);
+        return new Set(initialRead);
+      }
+
+      let readNotifIds = loadReadNotifIds();
+
+      function saveReadNotifIds() {
+        try {
+          localStorage.setItem(AUTH_CONFIG.notifStorageKey, JSON.stringify([...readNotifIds]));
+        } catch (_) {}
+      }
+
+      function getUnreadCount() {
+        return NOTIFICATIONS.filter((n) => !readNotifIds.has(n.id)).length;
+      }
+
+      function updateNotifBadges() {
+        const unread = getUnreadCount();
+        const badge = document.getElementById('sidebarNotifBadge');
+        const dot = document.getElementById('topbarNotifDot');
+        if (badge) {
+          badge.textContent = unread;
+          badge.hidden = unread === 0;
+        }
+        if (dot) {
+          dot.hidden = unread === 0;
+        }
+      }
+
+      function findTransactionById(txId) {
+        for (const m of Object.keys(DATA)) {
+          const hit = (DATA[m].transactions || []).find((t) => t.id === txId);
+          if (hit) return { tx: hit, month: DATA[m].label };
+        }
+        return null;
+      }
+
+      function getAllTransactions() {
+        const all = [];
+        MONTH_ORDER.slice().reverse().forEach((m) => {
+          (DATA[m].transactions || []).forEach((tx) => {
+            all.push({ ...tx, period: DATA[m].short, monthKey: m });
+          });
+        });
+        return all;
+      }
+
+      function renderStatusPill(status) {
+        const s = String(status || 'Paid').toLowerCase();
+        const cls = s === 'pending' ? 'pending'
+          : s === 'refunded' ? 'refunded'
+          : s === 'failed' ? 'failed'
+          : s === 'scheduled' ? 'recent'
+          : '';
+        return `<span class="status-inline ${cls}"><span class="status-dot"></span>${escapeHtml(status)}</span>`;
+      }
 
       const SERIES = [
         { key: 'starter', label: 'Starter', color: '#6b7b47' },
@@ -3089,16 +3340,33 @@
 
       function renderRecent() {
         const d = DATA[currentMonth];
-        document.getElementById('activitySubtitle').textContent = `Latest orders recorded in ${d.label}`;
-        document.getElementById('recentTableBody').innerHTML = d.recent.map((r) => `
-          <tr>
-            <td><div class="cust-cell"><span class="cust-cell-name">${r.name}</span><span class="cust-cell-meta">${r.email}</span></div></td>
-            <td><span class="tier-badge ${r.tierClass}">${r.product}</span></td>
-            <td style="color:#5a635e;white-space:nowrap">${r.date}</td>
-            <td><span class="status-inline"><span class="status-dot"></span>${currentMonth === 'jan' ? 'Scheduled' : 'Paid'}</span></td>
-            <td class="num tabular" style="font-weight:650">${r.amount}</td>
+        document.getElementById('activitySubtitle').textContent = `Synchronized orders & events for ${d.label}`;
+        const rows = (d.transactions || []).slice(0, 6);
+        document.getElementById('recentTableBody').innerHTML = rows.map((r) => `
+          <tr style="cursor:pointer" data-tx-row="${escapeHtml(r.id)}">
+            <td><div class="cust-cell"><span class="cust-cell-name">${escapeHtml(r.name)}</span><span class="cust-cell-meta">${escapeHtml(r.email)}</span></div></td>
+            <td><span class="tier-badge ${r.tierClass}">${escapeHtml(r.product)}</span></td>
+            <td style="color:#5a635e;white-space:nowrap">${escapeHtml(r.date)}</td>
+            <td>${renderStatusPill(r.status)}</td>
+            <td class="num tabular" style="font-weight:650">${escapeHtml(r.amount)}</td>
           </tr>
         `).join('');
+        document.querySelectorAll('#recentTableBody [data-tx-row]').forEach((tr) => {
+          tr.addEventListener('click', () => {
+            const match = findTransactionById(tr.dataset.txRow);
+            if (!match) return;
+            const { tx, month } = match;
+            openModal(
+              `Transaction ${tx.id}`,
+              `<div class="kv-row"><span>Customer</span><strong>${escapeHtml(tx.name)}</strong></div>
+               <div class="kv-row"><span>Email / Campus</span><span>${escapeHtml(tx.email)}</span></div>
+               <div class="kv-row"><span>Product</span><span class="tier-badge ${tx.tierClass}">${escapeHtml(tx.product)}</span></div>
+               <div class="kv-row"><span>Date</span><span>${escapeHtml(tx.date)} (${escapeHtml(month)})</span></div>
+               <div class="kv-row"><span>Status</span>${renderStatusPill(tx.status)}</div>
+               <div class="kv-row"><span>Amount</span><strong class="tabular">${escapeHtml(tx.amount)}</strong></div>`
+            );
+          });
+        });
       }
 
       function renderAll() {
@@ -3130,6 +3398,7 @@
         renderBreakdown();
         renderCustomers();
         renderRecent();
+        updateNotifBadges();
       }
 
       // Period dropdown
@@ -3402,12 +3671,14 @@
           { label: `Total Earnings ($${fmtMoney(d.totalEarnings)})`, tag: d.label, run: () => { switchView('dashboard'); showEarningsModal(); } },
           { label: `Praxis Alpha ($${fmtMoney(d.alphaEarnings)})`, tag: `${((d.alphaEarnings / d.totalEarnings) * 100).toFixed(1)}% share`, run: () => { switchView('dashboard'); showEarningsModal(); } },
           { label: 'January 2027 Forecast ($391.04)', tag: 'Beta', run: () => { currentMonth = 'jan'; syncPeriodMenu(); renderAll(); switchView('dashboard'); } },
+          { label: 'June–December 2026 History (7 Months)', tag: 'Statistics', run: () => switchView('statistics') },
           { label: `Customer Analysis (${d.femaleCount * 10}% Female)`, tag: 'Segments', run: () => { switchView('dashboard'); showCustomerModal(); } },
           { label: 'Statistics & Tier Matrix', tag: 'Page', run: () => switchView('statistics') },
           { label: 'Monthly Reports', tag: 'Page', run: () => switchView('reports') },
+          { label: 'Transaction Ledger (Database)', tag: 'Page', run: () => switchView('database') },
           { label: 'My Store Performance', tag: 'Page', run: () => switchView('store') },
           { label: 'Team Directory (Kartik, Austin)', tag: 'Page', run: () => switchView('team') },
-          { label: 'Notifications', tag: 'Page', run: () => switchView('notifications') },
+          { label: `Notifications (${getUnreadCount()} unread)`, tag: 'Page', run: () => switchView('notifications') },
           { label: 'Workspace Settings', tag: 'Page', run: () => switchView('settings') }
         ];
       }
@@ -3535,205 +3806,6 @@
 
       let lastPresenceBucket = getTeamPresence().bucket;
 
-      // Dynamic Notifications Feed (shuffles order & realistic timestamps every 1 minute)
-      const NOTIF_INTERVAL_MS = 60 * 1000;
-      let notifFilter = 'all';
-      let notifShuffleOffset = 0;
-      let notifAllRead = false;
-      let lastNotifBucket = Math.floor(Date.now() / NOTIF_INTERVAL_MS);
-
-      const NOTIF_TIME_POOL = [
-        { label: '2m ago', mins: 2 },
-        { label: '4m ago', mins: 4 },
-        { label: '7m ago', mins: 7 },
-        { label: '12m ago', mins: 12 },
-        { label: '17m ago', mins: 17 },
-        { label: '20m ago', mins: 20 },
-        { label: '34m ago', mins: 34 },
-        { label: '51m ago', mins: 51 },
-        { label: '1h ago', mins: 60 },
-        { label: '2h ago', mins: 120 },
-        { label: '4h ago', mins: 240 },
-        { label: '5h ago', mins: 300 },
-        { label: '6h ago', mins: 360 },
-        { label: '1d ago', mins: 1440 }
-      ];
-
-      function syncNotifBadges(count) {
-        const badge = document.getElementById('notifCountBadge');
-        const dot = document.getElementById('topNotifDot');
-        if (badge) {
-          if (notifAllRead || count <= 0) {
-            badge.style.display = 'none';
-            badge.textContent = '0';
-          } else {
-            badge.style.display = '';
-            badge.textContent = String(count);
-          }
-        }
-        if (dot) {
-          dot.style.display = (notifAllRead || count <= 0) ? 'none' : '';
-        }
-      }
-
-      function buildNotificationsList(d, peakTierName, peakTierVal, peakTierWk) {
-        const seedBase = Math.floor(Date.now() / NOTIF_INTERVAL_MS) + notifShuffleOffset * 97;
-        const alphaPct = ((d.alphaEarnings / d.totalEarnings) * 100).toFixed(1);
-        const fCount = d.femaleCount;
-        const fTotal = Math.round((d.totalCustomers * fCount) / 10);
-
-        // Non-sales operational, team, software update, and resolved issue pool
-        const nonSalesPool = [
-          {
-            html: `<strong>Kartik</strong> updated the <strong>${escapeHtml(d.nextShort)}</strong> model at <strong>$${fmtMoney(d.nextVal)}</strong>`,
-            sub: `Revenue Analyst &middot; Forecast snapshot (${escapeHtml(d.nextTag)})`,
-            cat: 'Team',
-            key: 'team',
-            badgeClass: 'tier-badge alpha'
-          },
-          {
-            html: `<strong>Austin</strong> resolved fulfillment sync delay for EU university orders`,
-            sub: `Store Operations &middot; Queue cleared in 6 min`,
-            cat: 'Issue',
-            key: 'issue',
-            badgeClass: 'tier-badge'
-          },
-          {
-            html: `<strong>Shimul Roy</strong> reviewed ${escapeHtml(d.short)} acquisition funnel &amp; retention cohort`,
-            sub: `Marketing Head &middot; ${fCount * 10}% female student share`,
-            cat: 'Team',
-            key: 'team',
-            badgeClass: 'tier-badge alpha'
-          },
-          {
-            html: `<strong>Software update v2.4.2</strong> deployed &mdash; CSV UTF-8 export &amp; chart scaling patch`,
-            sub: `Release Notes &middot; Zero downtime rollout`,
-            cat: 'Update',
-            key: 'update',
-            badgeClass: 'tier-badge starter'
-          },
-          {
-            html: `<strong>Kartik</strong> reconciled <strong>${escapeHtml(d.short)}</strong> payout ledger &amp; tier margins`,
-            sub: `Praxis Alpha ($${fmtMoney(d.alphaEarnings)}) &middot; Medium ($${fmtMoney(d.mediumEarnings)})`,
-            cat: 'Team',
-            key: 'team',
-            badgeClass: 'tier-badge alpha'
-          },
-          {
-            html: `<strong>Austin</strong> verified inventory &amp; pricing across <strong>14 Praxis Alpha SKUs</strong>`,
-            sub: `Store Operations &middot; All links &amp; checkouts healthy`,
-            cat: 'Team',
-            key: 'team',
-            badgeClass: 'tier-badge alpha'
-          },
-          {
-            html: `Minor latency spike detected on <strong>Europe-West</strong> API node (resolved)`,
-            sub: `Monitoring &middot; Response time back to 84ms`,
-            cat: 'Issue',
-            key: 'issue',
-            badgeClass: 'tier-badge'
-          },
-          {
-            html: `Webhook retry succeeded for monthly invoice batch <strong>#4821</strong>`,
-            sub: `Billing Monitor &middot; 0 failed callbacks remaining`,
-            cat: 'Issue',
-            key: 'issue',
-            badgeClass: 'tier-badge'
-          },
-          {
-            html: `<strong>Mobile UI patch</strong> live &mdash; horizontal table scroll &amp; tooltip clamping improved`,
-            sub: `Product Update &middot; Tested on 320px–1440px`,
-            cat: 'Update',
-            key: 'update',
-            badgeClass: 'tier-badge starter'
-          },
-          {
-            html: `University email allowlist updated (<code>.ac.uk</code>, <code>.de</code>, <code>.edu.au</code>, <code>.ac.jp</code>)`,
-            sub: `Auth &amp; Validation &middot; Auto-verification enabled`,
-            cat: 'Update',
-            key: 'update',
-            badgeClass: 'tier-badge starter'
-          },
-          {
-            html: `Nightly analytics backup completed for <strong>${d.totalCustomers.toLocaleString()}</strong> student profiles`,
-            sub: `${fTotal.toLocaleString()} female &middot; ${(d.totalCustomers - fTotal).toLocaleString()} male records verified`,
-            cat: 'System',
-            key: 'system',
-            badgeClass: 'tier-badge'
-          },
-          {
-            html: `1 duplicate student signup flagged and merged automatically`,
-            sub: `Data Hygiene &middot; No manual review needed`,
-            cat: 'Issue',
-            key: 'issue',
-            badgeClass: 'tier-badge'
-          },
-          {
-            html: `SSL certificate auto-renewal verified &amp; scheduled for <strong>Jan 12, 2027</strong>`,
-            sub: `Security Check &middot; TLS 1.3 enforced`,
-            cat: 'System',
-            key: 'system',
-            badgeClass: 'tier-badge'
-          },
-          {
-            html: `Praxis Alpha tracking ${alphaPct}% revenue share for <strong>${escapeHtml(d.short)}</strong>`,
-            sub: `Analytics Sync &middot; Peak tier: ${escapeHtml(peakTierName)} (${peakTierVal} in ${escapeHtml(peakTierWk)})`,
-            cat: 'System',
-            key: 'system',
-            badgeClass: 'beta-tag'
-          }
-        ];
-
-        // Pick 10 shuffled operational/team/update/issue items with realistic 2m–1d timestamps
-        const shuffledOps = nonSalesPool.slice();
-        for (let i = shuffledOps.length - 1; i > 0; i--) {
-          const j = hashPresence(seedBase * 13 + i * 29 + 5) % (i + 1);
-          [shuffledOps[i], shuffledOps[j]] = [shuffledOps[j], shuffledOps[i]];
-        }
-        const pickedOps = shuffledOps.slice(0, 10);
-
-        const timePool = NOTIF_TIME_POOL.slice();
-        for (let i = timePool.length - 1; i > 0; i--) {
-          const j = hashPresence(seedBase * 41 + i * 17 + 3) % (i + 1);
-          [timePool[i], timePool[j]] = [timePool[j], timePool[i]];
-        }
-        const chosenTimes = timePool.slice(0, 9);
-        const fastPick = NOTIF_TIME_POOL[hashPresence(seedBase * 7 + 11) % 3];
-        if (!chosenTimes.some((t) => t.mins === fastPick.mins)) {
-          chosenTimes.push(fastPick);
-        } else {
-          chosenTimes.push(timePool.find((t) => !chosenTimes.some((c) => c.mins === t.mins)) || NOTIF_TIME_POOL[4]);
-        }
-        chosenTimes.sort((a, b) => a.mins - b.mins);
-
-        const opsFeed = pickedOps.map((item, idx) => ({
-          ...item,
-          timeLabel: chosenTimes[idx].label,
-          mins: chosenTimes[idx].mins,
-          unread: !notifAllRead && chosenTimes[idx].mins <= 60
-        }));
-
-        // Sales notifications are deliberately RARE (max 2 items, spaced 3–20+ days apart matching Recent Activity)
-        const latestSale = d.recent[0];
-        const olderSale = d.recent[1 + (hashPresence(seedBase + 19) % Math.max(1, d.recent.length - 1))];
-        const salesFeed = [latestSale, olderSale].filter(Boolean).map((ord) => {
-          const dAgo = ord.daysAgo || 4;
-          return {
-            html: `Order confirmed: <strong>${escapeHtml(ord.name)}</strong> &mdash; <strong>${escapeHtml(ord.product)}</strong> (${escapeHtml(ord.amount)})`,
-            sub: `${escapeHtml(ord.email)} &middot; ${escapeHtml(ord.date)}`,
-            cat: 'Sales',
-            key: 'sales',
-            badgeClass: 'tier-badge starter',
-            timeLabel: `${dAgo}d ago`,
-            mins: dAgo * 1440,
-            unread: false
-          };
-        });
-
-        // Sort strictly newest -> oldest (ops at top, rare multi-day-spaced sales naturally lower)
-        return [...opsFeed, ...salesFeed].sort((a, b) => a.mins - b.mins);
-      }
-
       // Dynamic Secondary Views (synced to DATA[currentMonth])
       function buildAltPage(view) {
         const d = DATA[currentMonth];
@@ -3775,16 +3847,16 @@
           statistics: {
             title: 'Statistics',
             html: `
-              <div class="page-toolbar"><div class="toolbar-left"><h1 class="toolbar-title">Tier Statistics</h1><p class="toolbar-sub">Weekly breakdown across ${escapeHtml(d.range)}</p></div></div>
+              <div class="page-toolbar"><div class="toolbar-left"><h1 class="toolbar-title">Tier Statistics &amp; 7-Month Trend</h1><p class="toolbar-sub">Selected period: ${escapeHtml(d.range)} &middot; Historical summary Jun–Dec 2026</p></div></div>
               <div class="kpi-grid">
                 <div class="card kpi-card featured"><div class="kpi-top"><span class="kpi-label">Total Monthly Units</span><span class="delta-pill up tabular">${fmtDelta(totalUnits, d.totalUnitsPrev)} vs ${escapeHtml(d.prevShort)}</span></div><div class="kpi-value tabular">${totalUnits}</div><div class="kpi-foot">Starter + Pro + Medium</div></div>
                 <div class="card kpi-card"><div class="kpi-top"><span class="kpi-label">Top Performing Tier</span></div><div class="kpi-value">${topTier.name}</div><div class="kpi-foot">${topTier.total} units (${((topTier.total / totalUnits) * 100).toFixed(1)}% volume)</div></div>
-                <div class="card kpi-card"><div class="kpi-top"><span class="kpi-label">Highest Single Week</span></div><div class="kpi-value tabular">${wkTotals[peakWkIdx]}</div><div class="kpi-foot">${escapeHtml(d.weeks[peakWkIdx])} peak week</div></div>
+                <div class="card kpi-card"><div class="kpi-top"><span class="kpi-label">Website Visitors</span></div><div class="kpi-value tabular">${(d.visitors || 0).toLocaleString()}</div><div class="kpi-foot">Conversion rate: ${(d.conversionRate || 0).toFixed(1)}%</div></div>
                 <div class="card kpi-card"><div class="kpi-top"><span class="kpi-label">Female Student Share</span></div><div class="kpi-value tabular">${fCount * 10}%</div><div class="kpi-foot">${fTotal.toLocaleString()} of ${d.totalCustomers.toLocaleString()} customers</div></div>
               </div>
               <div class="card table-scroll">
                 <table class="data-table">
-                  <thead><tr><th>Tier</th>${d.weeks.map((wk) => `<th class="num">${escapeHtml(wk)}</th>`).join('')}<th class="num">Total</th></tr></thead>
+                  <thead><tr><th>Tier (${escapeHtml(d.short)})</th>${d.weeks.map((wk) => `<th class="num">${escapeHtml(wk)}</th>`).join('')}<th class="num">Total</th></tr></thead>
                   <tbody>
                     <tr><td><span class="tier-badge starter">Starter</span></td>${d.series.starter.map((v) => `<td class="num tabular">${v}</td>`).join('')}<td class="num tabular"><strong>${sSum}</strong></td></tr>
                     <tr><td><span class="tier-badge alpha">Pro</span></td>${d.series.pro.map((v) => `<td class="num tabular">${v}</td>`).join('')}<td class="num tabular"><strong>${pSum}</strong></td></tr>
@@ -3792,70 +3864,84 @@
                     <tr style="background:#fafbfa"><td><strong>All Tiers</strong></td>${wkTotals.map((v) => `<td class="num tabular"><strong>${v}</strong></td>`).join('')}<td class="num tabular"><strong>${totalUnits}</strong></td></tr>
                   </tbody>
                 </table>
+              </div>
+              <div class="card table-scroll">
+                <table class="data-table">
+                  <thead><tr><th>7-Month Historical Summary</th><th class="num">Visitors</th><th class="num">Conv. Rate</th><th class="num">Units</th><th class="num">Revenue</th></tr></thead>
+                  <tbody>
+                    ${MONTH_ORDER.slice().reverse().map((mk) => {
+                      const md = DATA[mk];
+                      const u = sum(md.series.starter) + sum(md.series.pro) + sum(md.series.medium);
+                      return `<tr><td><strong>${escapeHtml(md.label)}</strong></td><td class="num tabular">${(md.visitors || 0).toLocaleString()}</td><td class="num tabular">${(md.conversionRate || 0).toFixed(1)}%</td><td class="num tabular">${u}</td><td class="num tabular"><strong>$${fmtMoney(md.totalEarnings)}</strong></td></tr>`;
+                    }).join('')}
+                  </tbody>
+                </table>
               </div>`
           },
-          reports: (() => {
-            const maxRev = Math.max(...HISTORY_MONTHS.map((k) => DATA[k].totalEarnings));
-            const total7m = HISTORY_MONTHS.reduce((acc, k) => acc + DATA[k].totalEarnings, 0);
-            const total7mUnits = HISTORY_MONTHS.reduce((acc, k) => acc + sum(DATA[k].series.starter) + sum(DATA[k].series.pro) + sum(DATA[k].series.medium), 0);
-            const barCols = HISTORY_MONTHS.map((k) => {
-              const m = DATA[k];
-              const pct = Math.max(18, Math.round((m.totalEarnings / maxRev) * 100));
-              const isCur = k === currentMonth;
-              return `<div style="flex:1;min-width:34px;display:flex;flex-direction:column;align-items:center;gap:6px;">
-                <span class="tabular" style="font-size:10.5px;font-weight:${isCur ? '700' : '500'};color:${isCur ? '#153128' : '#6d7671'}">$${Math.round(m.totalEarnings)}</span>
-                <div style="width:100%;height:110px;display:flex;align-items:flex-end;justify-content:center;">
-                  <div style="width:72%;max-width:44px;height:${pct}%;border-radius:6px 6px 3px 3px;background:${isCur ? '#1b3e33' : (k === 'dec' ? '#6b7b47' : '#cfd6ce')};transition:height 0.3s ease;" title="${escapeHtml(m.label)}: $${fmtMoney(m.totalEarnings)}"></div>
-                </div>
-                <span style="font-size:11px;font-weight:${isCur ? '700' : '500'};color:${isCur ? '#141715' : '#727b76'}">${m.short.slice(0, 3)}</span>
-              </div>`;
-            }).join('');
-
-            const reportRows = [...HISTORY_MONTHS.slice().reverse(), 'jan'].map((k) => {
-              const m = DATA[k];
-              const units = sum(m.series.starter) + sum(m.series.pro) + sum(m.series.medium);
-              const badge = k === 'jan'
-                ? '<span class="beta-tag">BETA</span>'
-                : (k === 'dec' ? '<span class="status-inline"><span class="status-dot"></span>Current</span>' : '<span class="tier-badge">Closed</span>');
-              return `<tr>
-                <td><strong>${escapeHtml(m.label)} Statement</strong></td>
-                <td class="num tabular">${units}</td>
-                <td class="num tabular">${m.totalCustomers.toLocaleString()}</td>
-                <td>${badge}</td>
-                <td class="num tabular"><strong>$${fmtMoney(m.totalEarnings)}</strong></td>
-              </tr>`;
-            }).join('');
-
+          reports: {
+            title: 'Reports',
+            html: `
+              <div class="page-toolbar"><div class="toolbar-left"><h1 class="toolbar-title">Financial Reports</h1><p class="toolbar-sub">Reconciled monthly statements covering 7 historical months + Jan 2027 forecast</p></div></div>
+              <div class="card table-scroll">
+                <table class="data-table">
+                  <thead><tr><th>Statement</th><th>Period</th><th class="num">Units</th><th>Status</th><th class="num">Revenue</th></tr></thead>
+                  <tbody>
+                    <tr><td><strong>January 2027 Forecast Brief</strong></td><td>Jan 2027</td><td class="num tabular">${sum(DATA.jan.series.starter) + sum(DATA.jan.series.pro) + sum(DATA.jan.series.medium)}</td><td><span class="beta-tag">BETA</span></td><td class="num tabular"><strong>$${fmtMoney(DATA.jan.totalEarnings)}</strong></td></tr>
+                    ${MONTH_ORDER.slice().reverse().map((mk) => {
+                      const md = DATA[mk];
+                      const u = sum(md.series.starter) + sum(md.series.pro) + sum(md.series.medium);
+                      const isCur = mk === 'dec';
+                      return `<tr><td><strong>${escapeHtml(md.label)} Statement</strong></td><td>${escapeHtml(md.range)}</td><td class="num tabular">${u}</td><td>${isCur ? '<span class="status-inline"><span class="status-dot"></span>Current</span>' : '<span class="tier-badge">Closed</span>'}</td><td class="num tabular"><strong>$${fmtMoney(md.totalEarnings)}</strong></td></tr>`;
+                    }).join('')}
+                  </tbody>
+                </table>
+              </div>`
+          },
+          database: (() => {
+            const allTx = getAllTransactions();
+            const filtered = allTx.filter((t) => {
+              const matchStatus = dbStatusFilter === 'All' || t.status === dbStatusFilter;
+              const q = dbSearchQuery.trim().toLowerCase();
+              const matchQ = !q || t.name.toLowerCase().includes(q) || t.email.toLowerCase().includes(q) || t.product.toLowerCase().includes(q) || t.id.toLowerCase().includes(q);
+              return matchStatus && matchQ;
+            });
             return {
-              title: 'Reports',
+              title: 'Database',
               html: `
-                <div class="page-toolbar"><div class="toolbar-left"><h1 class="toolbar-title">Financial Reports</h1><p class="toolbar-sub">Complete 7-month history (Jun–Dec 2026) &middot; Total $${fmtMoney(total7m)} across ${total7mUnits.toLocaleString()} units</p></div></div>
-                <div class="card" style="padding:18px 20px;">
-                  <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:14px;flex-wrap:wrap;">
-                    <span class="card-title">7-Month Revenue Trend</span>
-                    <span class="card-subtitle tabular">Jun–Dec 2026 &middot; +${(((DATA.dec.totalEarnings - DATA.jun.totalEarnings) / DATA.jun.totalEarnings) * 100).toFixed(1)}% growth</span>
-                  </div>
-                  <div style="display:flex;align-items:flex-end;gap:10px;overflow-x:auto;padding-bottom:4px;">${barCols}</div>
+                <div class="page-toolbar"><div class="toolbar-left"><h1 class="toolbar-title">Transaction Ledger &amp; Database</h1><p class="toolbar-sub">All ${allTx.length} historical records across Jun–Dec 2026 &middot; Selected month: ${escapeHtml(d.label)}</p></div></div>
+                <div class="kpi-grid">
+                  <div class="card kpi-card"><div class="kpi-top"><span class="kpi-label">Active Customers</span></div><div class="kpi-value tabular">${d.totalCustomers.toLocaleString()}</div><div class="kpi-foot">${escapeHtml(d.range)}</div></div>
+                  <div class="card kpi-card"><div class="kpi-top"><span class="kpi-label">Total Ledger Records</span></div><div class="kpi-value tabular">${allTx.length}</div><div class="kpi-foot">7 consecutive months</div></div>
+                  <div class="card kpi-card featured"><div class="kpi-top"><span class="kpi-label">Praxis Alpha SKUs</span></div><div class="kpi-value tabular">14</div><div class="kpi-foot">All active &amp; reconciled</div></div>
+                  <div class="card kpi-card"><div class="kpi-top"><span class="kpi-label">Avg. Revenue / Unit</span></div><div class="kpi-value tabular">$${fmtMoney(avgOrder)}</div><div class="kpi-foot">${escapeHtml(d.short)} blended</div></div>
                 </div>
-                <div class="card table-scroll">
-                  <table class="data-table">
-                    <thead><tr><th>Statement</th><th class="num">Units</th><th class="num">Customers</th><th>Status</th><th class="num">Revenue</th></tr></thead>
-                    <tbody>${reportRows}</tbody>
-                  </table>
+                <div class="card">
+                  <div class="db-controls">
+                    <input id="dbSearchInput" class="db-search" type="text" placeholder="Search ID, customer, product..." value="${escapeHtml(dbSearchQuery)}" />
+                    <div class="filter-pills">
+                      ${['All', 'Paid', 'Pending', 'Refunded', 'Failed'].map((st) => `<button type="button" class="filter-pill ${dbStatusFilter === st ? 'active' : ''}" data-db-status="${st}">${st}</button>`).join('')}
+                    </div>
+                  </div>
+                  <div class="table-scroll">
+                    <table class="data-table">
+                      <thead><tr><th>ID</th><th>Customer</th><th>Product</th><th>Date</th><th>Status</th><th class="num">Amount</th></tr></thead>
+                      <tbody>
+                        ${filtered.length ? filtered.map((r) => `
+                          <tr>
+                            <td class="tabular" style="font-size:11.5px;color:#5a635e">${escapeHtml(r.id)}</td>
+                            <td><div class="cust-cell"><span class="cust-cell-name">${escapeHtml(r.name)}</span><span class="cust-cell-meta">${escapeHtml(r.email)}</span></div></td>
+                            <td><span class="tier-badge ${r.tierClass}">${escapeHtml(r.product)}</span></td>
+                            <td style="white-space:nowrap;color:#5a635e">${escapeHtml(r.date)} (${escapeHtml(r.period)})</td>
+                            <td>${renderStatusPill(r.status)}</td>
+                            <td class="num tabular" style="font-weight:650">${escapeHtml(r.amount)}</td>
+                          </tr>
+                        `).join('') : `<tr><td colspan="6" style="text-align:center;color:#727b76;padding:26px">No matching transactions found.</td></tr>`}
+                      </tbody>
+                    </table>
+                  </div>
                 </div>`
             };
           })(),
-          database: {
-            title: 'Database',
-            html: `
-              <div class="page-toolbar"><div class="toolbar-left"><h1 class="toolbar-title">Database</h1><p class="toolbar-sub">Synced customer records for ${escapeHtml(d.label)}</p></div></div>
-              <div class="kpi-grid">
-                <div class="card kpi-card"><div class="kpi-top"><span class="kpi-label">Active Customers</span></div><div class="kpi-value tabular">${d.totalCustomers.toLocaleString()}</div><div class="kpi-foot">${escapeHtml(d.range)}</div></div>
-                <div class="card kpi-card"><div class="kpi-top"><span class="kpi-label">Product Tiers</span></div><div class="kpi-value tabular">3</div><div class="kpi-foot">Starter, Pro, Medium</div></div>
-                <div class="card kpi-card featured"><div class="kpi-top"><span class="kpi-label">Praxis Alpha SKUs</span></div><div class="kpi-value tabular">14</div><div class="kpi-foot">All active &amp; reconciled</div></div>
-                <div class="card kpi-card"><div class="kpi-top"><span class="kpi-label">Avg. Revenue / Unit</span></div><div class="kpi-value tabular">$${fmtMoney(avgOrder)}</div><div class="kpi-foot">${escapeHtml(d.short)} blended</div></div>
-              </div>`
-          },
           store: {
             title: 'My Store',
             html: `
@@ -3902,56 +3988,63 @@
             };
           })(),
           notifications: (() => {
-            const items = buildNotificationsList(d, peakTierName, peakTierVal, peakTierWk);
-            const unreadCount = notifAllRead ? 0 : items.filter((it) => it.unread).length;
-            const visibleItems = notifFilter === 'all' ? items : items.filter((it) => it.key === notifFilter);
-            syncNotifBadges(notifAllRead ? 0 : items.length);
-
-            const countByKey = (k) => k === 'all' ? items.length : items.filter((it) => it.key === k).length;
-            const chips = [
-              { k: 'all', label: 'All' },
-              { k: 'team', label: 'Team' },
-              { k: 'update', label: 'Updates' },
-              { k: 'issue', label: 'Issues' },
-              { k: 'system', label: 'System' },
-              { k: 'sales', label: 'Sales' }
-            ].map((c) => `<button type="button" class="notif-chip${notifFilter === c.k ? ' active' : ''}" data-notif-filter="${c.k}">${c.label} (${countByKey(c.k)})</button>`).join('');
-
-            const rowsHtml = visibleItems.map((it) => `
-              <tr>
-                <td>
-                  <div class="notif-event-cell">
-                    <span class="notif-unread-dot${it.unread ? '' : ' read'}" aria-hidden="true"></span>
-                    <div>${it.html}<span class="notif-sub">${it.sub}</span></div>
-                  </div>
-                </td>
-                <td><span class="notif-time${it.mins <= 20 ? ' fresh' : ''}">${escapeHtml(it.timeLabel)}</span></td>
-                <td><span class="${it.badgeClass}">${escapeHtml(it.cat)}</span></td>
-              </tr>`).join('');
-
+            const unread = getUnreadCount();
+            const cats = ['all', 'unread', 'sales', 'team', 'product', 'system', 'customer', 'business', 'alerts'];
+            const countFor = (c) => {
+              if (c === 'all') return NOTIFICATIONS.length;
+              if (c === 'unread') return unread;
+              return NOTIFICATIONS.filter((n) => n.category === c).length;
+            };
+            const list = NOTIFICATIONS.filter((n) => {
+              if (notifFilter === 'all') return true;
+              if (notifFilter === 'unread') return !readNotifIds.has(n.id);
+              return n.category === notifFilter;
+            });
             return {
               title: 'Notifications',
               html: `
                 <div class="page-toolbar">
                   <div class="toolbar-left">
-                    <h1 class="toolbar-title">Notifications</h1>
-                    <p class="toolbar-sub">${items.length} items &middot; ${unreadCount > 0 ? `${unreadCount} unread` : 'All caught up'} &middot; Refreshes every 1 min &middot; ${escapeHtml(d.label)}</p>
+                    <h1 class="toolbar-title">Notifications Centre</h1>
+                    <p class="toolbar-sub">${unread} unread &middot; ${NOTIFICATIONS.length} total events &middot; Sales alerts follow irregular 3–7 day intervals linked to real orders</p>
                   </div>
                   <div class="toolbar-controls">
-                    <button type="button" class="control-btn" id="notifRefreshBtn">
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
-                      <span>Refresh</span>
-                    </button>
+                    <button class="btn-xs" id="markAllReadBtn">Mark all read</button>
+                    <button class="btn-xs" id="resetUnreadBtn">Reset unread (demo)</button>
                   </div>
                 </div>
-                <div class="notif-toolbar-row">
-                  <div class="notif-filters" role="tablist" aria-label="Filter notifications">${chips}</div>
+                <div class="filter-pills">
+                  ${cats.map((c) => `<button type="button" class="filter-pill ${notifFilter === c ? 'active' : ''}" data-notif-filter="${c}">${c.charAt(0).toUpperCase() + c.slice(1)} <span class="pill-count">${countFor(c)}</span></button>`).join('')}
                 </div>
-                <div class="card table-scroll">
-                  <table class="data-table">
-                    <thead><tr><th>Activity &amp; Updates</th><th>Time</th><th>Category</th></tr></thead>
-                    <tbody>${rowsHtml}</tbody>
-                  </table>
+                <div class="card">
+                  <div class="notif-list">
+                    ${list.length ? list.map((n) => {
+                      const isUnread = !readNotifIds.has(n.id);
+                      return `
+                        <div class="notif-item ${isUnread ? 'unread' : ''}">
+                          <div class="notif-main">
+                            <span class="notif-unread-marker" aria-hidden="true"></span>
+                            <div class="notif-body">
+                              <div class="notif-title-row">
+                                <span class="notif-title">${escapeHtml(n.title)}</span>
+                                <span class="cat-badge ${escapeHtml(n.category)}">${escapeHtml(n.category)}</span>
+                                <span class="priority-badge ${escapeHtml(n.priority)}">${escapeHtml(n.priority)}</span>
+                              </div>
+                              <p class="notif-msg">${escapeHtml(n.message)}</p>
+                              <div class="notif-meta">
+                                <span>${escapeHtml(n.date)}</span>
+                                <span>&middot;</span>
+                                <span>${escapeHtml(n.timestamp)}</span>
+                                ${n.txId ? `<span>&middot;</span><button type="button" class="text-action" style="padding:1px 5px;font-size:11.5px" data-open-tx="${escapeHtml(n.txId)}">View ${escapeHtml(n.txId)}</button>` : ''}
+                              </div>
+                            </div>
+                          </div>
+                          <div class="notif-actions">
+                            <button type="button" class="btn-xs" data-toggle-read="${escapeHtml(n.id)}">${isUnread ? 'Mark read' : 'Mark unread'}</button>
+                          </div>
+                        </div>`;
+                    }).join('') : `<div style="padding:36px 20px;text-align:center;color:#727b76">No notifications in this category.</div>`}
+                  </div>
                 </div>`
             };
           })(),
@@ -3979,7 +4072,7 @@
             html: `
               <div class="page-toolbar"><div class="toolbar-left"><h1 class="toolbar-title">Help &amp; Documentation</h1><p class="toolbar-sub">Quick reference for using the PRAXIS dashboard</p></div></div>
               <div class="card" style="padding:18px 20px;line-height:1.7;color:#4e5652;">
-                <p><strong>Period switching:</strong> Select <em>December 2026</em>, <em>November 2026</em>, <em>October 2026</em>, or <em>January 2027 (Forecast)</em> in the toolbar to compare metrics across Dashboard, Statistics, My Store, and Notifications.</p>
+                <p><strong>Period switching:</strong> Select any month from <em>June 2026</em> through <em>December 2026</em> or <em>January 2027 (Forecast)</em> in the toolbar to compare metrics across Dashboard, Statistics, Database, My Store, and Reports.</p>
                 <p><strong>Chart controls:</strong> Switch between <em>Line</em> and <em>Area</em> views, hover or tap any week for detailed tooltips, and click tier chips to toggle individual lines.</p>
                 <p><strong>Quick search:</strong> Press <code>&#8984;K</code> / <code>Ctrl+K</code> on desktop or tap the search icon on mobile to jump straight to metrics or pages.</p>
               </div>`
@@ -3999,6 +4092,98 @@
         backdrop.classList.remove('open');
       }
 
+      function bindAltViewEvents(view) {
+        if (view === 'notifications') {
+          document.querySelectorAll('[data-notif-filter]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              notifFilter = btn.dataset.notifFilter;
+              const page = buildAltPage('notifications');
+              if (page) {
+                altView.innerHTML = page.html;
+                bindAltViewEvents('notifications');
+              }
+            });
+          });
+          document.querySelectorAll('[data-toggle-read]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const id = btn.dataset.toggleRead;
+              if (readNotifIds.has(id)) readNotifIds.delete(id);
+              else readNotifIds.add(id);
+              saveReadNotifIds();
+              updateNotifBadges();
+              const page = buildAltPage('notifications');
+              if (page) {
+                altView.innerHTML = page.html;
+                bindAltViewEvents('notifications');
+              }
+            });
+          });
+          document.querySelectorAll('[data-open-tx]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const match = findTransactionById(btn.dataset.openTx);
+              if (!match) return;
+              const { tx, month } = match;
+              openModal(
+                `Transaction ${tx.id}`,
+                `<div class="kv-row"><span>Customer</span><strong>${escapeHtml(tx.name)}</strong></div>
+                 <div class="kv-row"><span>Email / Campus</span><span>${escapeHtml(tx.email)}</span></div>
+                 <div class="kv-row"><span>Product</span><span class="tier-badge ${tx.tierClass}">${escapeHtml(tx.product)}</span></div>
+                 <div class="kv-row"><span>Date</span><span>${escapeHtml(tx.date)} (${escapeHtml(month)})</span></div>
+                 <div class="kv-row"><span>Status</span>${renderStatusPill(tx.status)}</div>
+                 <div class="kv-row"><span>Amount</span><strong class="tabular">${escapeHtml(tx.amount)}</strong></div>`
+              );
+            });
+          });
+          document.getElementById('markAllReadBtn')?.addEventListener('click', () => {
+            NOTIFICATIONS.forEach((n) => readNotifIds.add(n.id));
+            saveReadNotifIds();
+            updateNotifBadges();
+            const page = buildAltPage('notifications');
+            if (page) {
+              altView.innerHTML = page.html;
+              bindAltViewEvents('notifications');
+            }
+            toast('All notifications marked as read');
+          });
+          document.getElementById('resetUnreadBtn')?.addEventListener('click', () => {
+            readNotifIds = new Set(NOTIFICATIONS.slice(5).map((n) => n.id));
+            saveReadNotifIds();
+            updateNotifBadges();
+            const page = buildAltPage('notifications');
+            if (page) {
+              altView.innerHTML = page.html;
+              bindAltViewEvents('notifications');
+            }
+            toast('Demo unread notifications restored');
+          });
+        } else if (view === 'database') {
+          const searchEl = document.getElementById('dbSearchInput');
+          searchEl?.addEventListener('input', () => {
+            dbSearchQuery = searchEl.value;
+            const page = buildAltPage('database');
+            if (page) {
+              altView.innerHTML = page.html;
+              bindAltViewEvents('database');
+              const nextInput = document.getElementById('dbSearchInput');
+              if (nextInput) {
+                nextInput.focus();
+                nextInput.setSelectionRange(dbSearchQuery.length, dbSearchQuery.length);
+              }
+            }
+          });
+          document.querySelectorAll('[data-db-status]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              dbStatusFilter = btn.dataset.dbStatus;
+              const page = buildAltPage('database');
+              if (page) {
+                altView.innerHTML = page.html;
+                bindAltViewEvents('database');
+              }
+            });
+          });
+        }
+      }
+
       function switchView(view) {
         activeView = view;
         document.querySelectorAll('.nav-btn[data-view]').forEach((b) => {
@@ -4010,12 +4195,19 @@
           altView.classList.remove('active');
           requestAnimationFrame(() => renderChart());
         } else {
+          if (view === 'notifications') {
+            // Auto-mark all displayed notifications as read on open and persist
+            NOTIFICATIONS.forEach((n) => readNotifIds.add(n.id));
+            saveReadNotifIds();
+            updateNotifBadges();
+          }
           const page = buildAltPage(view);
           if (page) {
             topTitle.textContent = page.title;
             altView.innerHTML = page.html;
             dashboardView.classList.remove('active');
             altView.classList.add('active');
+            bindAltViewEvents(view);
           }
         }
         closeMobileNav();
@@ -4027,7 +4219,10 @@
         origRenderAll();
         if (activeView !== 'dashboard') {
           const page = buildAltPage(activeView);
-          if (page) altView.innerHTML = page.html;
+          if (page) {
+            altView.innerHTML = page.html;
+            bindAltViewEvents(activeView);
+          }
         }
       };
 
@@ -4054,48 +4249,18 @@
         }).observe(stageEl);
       }
 
-      // Interactive controls inside Notifications view (category filters + manual refresh)
-      altView.addEventListener('click', (e) => {
-        const filterBtn = e.target.closest('[data-notif-filter]');
-        if (filterBtn) {
-          notifFilter = filterBtn.dataset.notifFilter;
-          const page = buildAltPage('notifications');
-          if (page) altView.innerHTML = page.html;
-          return;
-        }
-        if (e.target.closest('#notifRefreshBtn')) {
-          notifAllRead = true;
-          notifShuffleOffset += 1;
-          syncNotifBadges(0);
-          const page = buildAltPage('notifications');
-          if (page) altView.innerHTML = page.html;
-          toast('Notifications refreshed — badge cleared');
-        }
-      });
-
-      // Live-refresh Team presence (every 5 min) and Notifications (every 1 min)
+      // Live-refresh Team member presence whenever a new 5-minute window starts
       setInterval(() => {
         if (appShell.hidden) return;
-        const now = Date.now();
-        const currentPresenceBucket = Math.floor(now / TEAM_PRESENCE_INTERVAL_MS);
-        const currentNotifBucket = Math.floor(now / NOTIF_INTERVAL_MS);
-
-        if (currentPresenceBucket !== lastPresenceBucket) {
-          lastPresenceBucket = currentPresenceBucket;
+        const currentBucket = Math.floor(Date.now() / TEAM_PRESENCE_INTERVAL_MS);
+        if (currentBucket !== lastPresenceBucket) {
+          lastPresenceBucket = currentBucket;
           if (activeView === 'team') {
             const page = buildAltPage('team');
             if (page) altView.innerHTML = page.html;
           }
         }
-
-        if (currentNotifBucket !== lastNotifBucket) {
-          lastNotifBucket = currentNotifBucket;
-          if (activeView === 'notifications') {
-            const page = buildAltPage('notifications');
-            if (page) altView.innerHTML = page.html;
-          }
-        }
-      }, 15000);
+      }, 30000);
 
       // Boot: restore session if authenticated, otherwise show Login Gate
       if (isAuthenticated()) {
